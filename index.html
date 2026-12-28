@@ -3,7 +3,7 @@
 <title>Boda de Angie y David</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ece4d3">
+<meta name="theme-color" content="#dbd1be">
 <meta property="og:title" content="Angie & David">
 <meta property="og:description" content="Domingo 13 de junio de 2027. Toca para abrir tu invitación.">
 <meta property="og:image" content="https://davidalejoagudelo.github.io/boda-angie-david/arte/vista.jpg">
@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;600&family=Homemade+Apple&family=Pinyon+Script&family=Sue+Ellen+Francisco&display=swap">
 <style>
-:root{color-scheme:light;--marfil:#f7eedc;--papel:#fdf9ef;--oliva:#59633f;--oliva2:#434b2f;--salvia:#a9b494;--azul:#5b7280;--terra:#b06f55;--terra2:#8a4b34;--tinta:#33382a;--pluma:#26261f;--beige:#e7d4b3;
+:root{color-scheme:light;--marfil:#ebdfc9;--papel:#fffdf8;--oliva:#59633f;--oliva2:#434b2f;--salvia:#a9b494;--azul:#5b7280;--terra:#b06f55;--terra2:#8a4b34;--tinta:#33382a;--pluma:#26261f;--beige:#e7d4b3;
  --serif:"Cormorant Garamond",Georgia,serif;--letra:"Pinyon Script","Cormorant Garamond",cursive;--mano:"Homemade Apple",cursive;--caps:"Sue Ellen Francisco","Cormorant Garamond",sans-serif;--lino:url(arte/lino.webp) 0 0/360px;--hoja:url(arte/papel.webp) 0 0/420px;
- --sombra:0 1px 2px rgba(51,56,42,.22),0 12px 26px rgba(51,56,42,.2)}
+ --sombra:0 1px 2px rgba(72,58,34,.3),0 12px 26px rgba(72,58,34,.24)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--marfil) var(--lino);background-blend-mode:multiply;color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -49,6 +49,7 @@ button{font:inherit;color:inherit}
 #sobre>.alta{right:-6px;top:-16px;transform:rotate(196deg)}
 #sobre>.baja{left:-12px;bottom:-26px;transform:rotate(4deg)}
 #para{font:400 clamp(38px,10.5vw,52px)/1.1 var(--letra);color:var(--oliva2);text-align:center;padding:0 20px;min-height:1.1em}
+#para.largo{font-size:clamp(30px,8.2vw,42px)}
 #toca{font:600 16px Figtree,sans-serif;color:var(--oliva2)}
 #abrir{all:unset;cursor:pointer;position:relative;width:88vw;width:min(88vw,500px,74svh);aspect-ratio:1100/775;rotate:-2deg;perspective:1500px;-webkit-tap-highlight-color:transparent}
 #sobre:not(.listo)>*{opacity:0}
@@ -90,15 +91,18 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 .sube{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .sube.ya{opacity:1;transform:none}
 .portada{display:grid;justify-items:center;padding-top:34px;overflow:clip}
-.portada .foto{width:min(74vw,350px);margin:-22px 0 0;transform:rotate(3deg)}
+.portada .foto{width:min(70vw,336px);margin:4px 0 0;transform:rotate(3deg)}
 .portada .lado{z-index:1}
 .lado{position:relative;display:grid;justify-items:center}
-.foto{display:block;background:#fffefa;padding:11px;border:0;box-shadow:var(--sombra);cursor:pointer}
+/* rasgado.webp y encaje.webp son marcos de nueve partes: sirven para cualquier tamaño de foto */
+.foto{--b:30px;position:relative;display:block;background:none;padding:0;border:0;cursor:pointer}
+.foto::after{content:"";position:absolute;inset:calc(var(--b)*-.42);border:var(--b) solid transparent;border-image:url(arte/rasgado.webp) 90 round;pointer-events:none}
+.encaje::before{content:"";position:absolute;z-index:-1;inset:calc(var(--e,20px)*-1);border:29px solid transparent;border-image:url(arte/encaje.webp) 87 round;pointer-events:none}
 .foto img{width:100%;height:100%;object-fit:cover}
 .portada .foto img{aspect-ratio:4/5}
 .saludo{display:grid;gap:24px;justify-items:center;max-width:520px;margin-top:44px}
 .saludo>p:first-child{font:500 clamp(25px,6.5vw,31px)/1.28 var(--serif)}
-@media(min-width:900px){.portada{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:20px;padding-top:60px}.portada .foto{width:370px;margin:40px 0 0 -46px}.saludo{grid-column:1/-1;margin-top:64px}}
+@media(min-width:900px){.portada{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:20px;padding-top:60px}.portada .foto{width:356px;margin:40px 0 0 -8px}.saludo{grid-column:1/-1;margin-top:64px}}
 .versiculo{padding-block:26px clamp(56px,9vw,90px);display:grid;justify-items:center}
 .laurel{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin-bottom:16px}
 .laurel img{height:clamp(104px,28vw,140px);width:auto;transform:rotate(74deg);margin:-24px 16px}
@@ -107,13 +111,14 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 .versiculo small{display:flex;align-items:center;gap:16px;font:600 clamp(18px,4.8vw,22px) Figtree,sans-serif;color:var(--terra2);margin-top:22px}
 .versiculo small::before,.versiculo small::after{content:"";width:clamp(38px,12vw,80px);height:1.5px;background:currentColor;opacity:.55}
 .cuenta{background:var(--azul) var(--lino);background-blend-mode:multiply;color:#fffdf8;padding-block:48px 52px}
-.cuenta h2{color:#fffdf8}
-#reloj{display:grid;grid-template-columns:repeat(4,1fr);max-width:600px;margin:18px auto 0}
+.cuenta h2{color:#fffdf8;font-size:clamp(46px,12.8vw,74px)}
+#reloj{font-size:clamp(14.5px,4.55vw,21px);display:grid;grid-template-columns:repeat(4,1fr);max-width:680px;margin:20px auto 0}
 #reloj div+div{border-left:1px solid rgba(255,253,248,.4)}
-#reloj b{display:block;font:600 clamp(42px,12vw,70px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#reloj b{display:block;font:600 clamp(46px,13.8vw,84px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .nota{padding-block:clamp(60px,10vw,100px) 26px}
-.invitado{position:relative;width:min(100%,620px);margin:auto;padding:clamp(54px,14vw,84px) clamp(34px,9vw,84px) clamp(58px,15vw,88px);background:#fffaf0;box-shadow:0 1px 2px rgba(72,58,34,.3),0 14px 30px rgba(72,58,34,.22)}
-.invitado::before{content:"";position:absolute;inset:12px;border:40px solid transparent;border-image:url(arte/filete.svg) 40;pointer-events:none}
+.invitado{position:relative;width:min(100% - 14px,620px);margin:auto;padding:clamp(54px,14vw,84px) clamp(34px,9vw,84px) clamp(70px,18vw,94px);background:var(--papel) var(--hoja);background-blend-mode:multiply;box-shadow:0 1px 3px rgba(72,58,34,.34);z-index:0}
+.invitado::after{content:"";position:absolute;inset:11px;border:1px solid #cdbd9c;pointer-events:none}
+.invitado .flor{z-index:1}
 .invitado .casa{font:600 clamp(17px,4.4vw,20px) Figtree,sans-serif;color:var(--terra2)}
 .invitado .paraquien{font:600 clamp(42px,11.5vw,68px)/1.04 var(--serif);color:var(--oliva2);margin:8px 0 18px;overflow-wrap:break-word}
 .invitado .paraquien::after{content:"";display:block;width:64px;height:2px;background:var(--terra);margin:20px auto 0}
@@ -121,11 +126,11 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 
 /* ---------- Mapa de nuestra historia ---------- */
 .historia{padding-inline:10px}
-#mapa{width:min(100%,1000px);margin:auto;padding:0 6px;background:#fffbf1 var(--hoja);background-blend-mode:multiply;box-shadow:var(--sombra);color:var(--pluma)}
+#mapa{width:min(100%,1000px);margin:auto;padding:0 6px;background:var(--papel) var(--hoja);background-blend-mode:multiply;box-shadow:var(--sombra);color:var(--pluma)}
 #lienzo{position:relative;--u:1px}
 #ruta{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--pluma);stroke-width:2;stroke-linecap:round}
 #marca path{fill:var(--pluma);stroke:none}
-#marca .halo{stroke:#fffbf1;stroke-width:5}
+#marca .halo{stroke:#fbfaf4;stroke-width:5}
 #equis{stroke-width:5.5}
 #equis path{stroke-dasharray:60 70;stroke-dashoffset:62;transition:stroke-dashoffset .5s}
 #equis.ya path{stroke-dashoffset:0}#equis.ya path+path{transition-delay:.45s}
@@ -177,8 +182,8 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 #collage .foto{position:absolute}
 #collage .atras{right:3%;top:0;width:44%;aspect-ratio:4/5;transform:rotate(7deg)}
 #collage .grande{left:6%;top:10%;width:66%;aspect-ratio:4/5;transform:rotate(-4deg)}
-#collage .tira{position:absolute;right:4%;bottom:2%;width:82%;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:10px;background:#fffefa;box-shadow:var(--sombra);transform:rotate(2.5deg)}
-#collage .tira .foto{position:static;padding:0;box-shadow:none;aspect-ratio:1}
+#collage .tira{position:absolute;right:4%;bottom:2%;width:82%;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,4vw,26px);transform:rotate(2.5deg)}
+#collage .tira .foto{--b:21px;position:relative;aspect-ratio:1}
 
 /* ---------- Detalles ---------- */
 .codigo{position:relative;width:min(100%,780px);margin:74px auto 0;padding:72px clamp(16px,5vw,50px) 38px;display:grid;justify-items:center}
@@ -228,7 +233,7 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .faq dt{font:600 19px/1.35 Figtree,sans-serif;color:var(--oliva2);margin-top:26px}
 .faq dt:first-child{margin-top:0}
 .faq dd{margin:4px 0 0;font:500 24px/1.32 var(--serif);text-wrap:balance}
-.hoja .foto{cursor:default;width:min(100%,360px);transform:rotate(-1.5deg)}
+.hoja .foto{cursor:default;width:min(94%,350px);margin:12px 0 10px;transform:rotate(-1.5deg)}
 .hoja>.escena{width:min(100%,400px)}
 .fecha{font:600 18px Figtree,sans-serif;color:var(--terra2)}
 .fecha.grande{font-size:21px;line-height:1.4;white-space:pre-line}
@@ -237,7 +242,7 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .firma{border-top:1.5px solid var(--salvia);padding-top:18px;margin-top:14px;width:100%;font:600 17px/1.5 Figtree,sans-serif;color:var(--terra2)}
 .firma b{display:block;font:400 34px/1.15 var(--letra);color:var(--oliva2)}
 .qr{width:min(84vw,420px);max-width:none;margin:0 -14px;background:#fff;padding:6px;box-shadow:var(--sombra)}
-.llave{font:600 20px Figtree,sans-serif;padding:12px 18px;border:1.5px dashed var(--oliva);user-select:all;overflow-wrap:anywhere}
+.hoja .llave{font:800 clamp(26px,7.4vw,31px)/1.2 Figtree,sans-serif;letter-spacing:.03em;color:var(--oliva2);padding:14px 24px;border:1.5px dashed var(--oliva);user-select:all;overflow-wrap:anywhere}
 
 /* ---------- Confirmar ---------- */
 .rsvp form{position:relative;width:min(100%,560px);margin:auto;padding:46px clamp(20px,6vw,44px) 40px;display:grid;gap:18px}
@@ -249,9 +254,10 @@ fieldset label:has(:checked){background:var(--oliva2);border-color:var(--oliva2)
 fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset:3px}
 .campo{display:grid;gap:6px;text-align:left;font-weight:600}
 .campo input,.campo textarea,.campo select{font:400 17px Figtree,sans-serif;color:inherit;width:100%;padding:12px;border:1.5px solid var(--salvia);border-radius:3px;background:#fffefa}
-.pie{padding-bottom:110px;display:grid;gap:16px;justify-items:center}
+.pie{padding-bottom:110px;display:grid;gap:18px;justify-items:center;font-size:clamp(20px,5.4vw,23px);line-height:1.45}
+.pie p{max-width:24em}.pie .btn{font-size:19px;min-height:56px;padding:14px 28px}
 .pie small{font-size:13.5px;color:#5d6350}
-#otra{background:none;border:0;padding:12px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#otra{background:none;border:0;padding:12px;font-size:19px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sube{opacity:1;transform:none}.parada img,.lugar .dibujo{-webkit-mask:none;mask:none}.parada>span{opacity:1}}
 </style></head>
 <body class="cerrado">
@@ -300,7 +306,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <section class="cuenta"><h2 id="falta">Faltan</h2><div id="reloj" role="timer"></div></section>
 
-<section class="nota"><div class="invitado sube"><p class="casa">Invitación para</p><p class="paraquien" id="paraquien"></p><p id="personal"></p><img class="flor" src="arte/flor_azul.webp" loading="lazy" alt="" style="right:-3%;bottom:-9%;width:clamp(74px,20vw,104px);transform:rotate(14deg) scaleX(-1)"></div></section>
+<section class="nota"><div class="invitado encaje sube"><p class="casa">Invitación para</p><p class="paraquien" id="paraquien"></p><p id="personal"></p><img class="flor" src="arte/flor_azul.webp" loading="lazy" alt="" style="right:-3%;bottom:-9%;width:clamp(74px,20vw,104px);transform:rotate(14deg) scaleX(-1)"></div></section>
 
 <section class="historia" id="historia">
   <div id="mapa"><div id="lienzo">
@@ -355,7 +361,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -395,7 +401,7 @@ V.addEventListener('click',e=>{if(e.target===V)cierra()});
 // ---------- Fotos ----------
 const foto=([src,pos],clase='',alt=pareja)=>{const i=el('img','',{src,alt,loading:'lazy'});i.style.filter=B.filtroFotos;i.style.objectPosition=pos||'';const b=el('button','',{type:'button',className:'foto '+clase},i);i.onerror=()=>b.remove();
  b.onclick=()=>{const g=i.cloneNode();g.style.objectPosition='';abre(pareja,el('div','',{className:'foto'},g))};return b};
-$('portadaFoto').replaceWith(foto(B.fotos.portada));
+$('portadaFoto').replaceWith(foto(B.fotos.portada,'encaje'));
 $('collage').append(foto(B.fotos.atras,'atras'),foto(B.fotos.grande,'grande'),el('div','',{className:'tira'},...B.fotos.tira.map(f=>foto(f))));
 
 // ---------- Para tener en cuenta ----------
@@ -406,7 +412,9 @@ const imagenes=async(carpeta,siNo=0)=>{const l=(await lista).filter(a=>a.startsW
 const estampa=src=>{const i=el('img','',{src,alt:'',loading:'lazy'});i.onerror=()=>i.remove();return i};
 const mujeres=imagenes('vestuario/mujeres',6),hombres=imagenes('vestuario/hombres',5),qr=imagenes('regalos').then(l=>l[0]);
 const carrete=fotos=>{const d=el('div','',{className:'carrete'});fotos.then(l=>d.append(...l.map(estampa)));return d};
-const desliza=()=>el('p','Desliza para ver más ideas',{className:'desliza'}),ve=B.vestuario,re=B.regalos;
+const desliza=()=>el('p','Desliza para ver más ideas',{className:'desliza'}),ve=B.vestuario,re=B.regalos,
+ // las llaves con letras siempre llevan @ adelante; si es un celular, una cédula o un correo se deja igual
+ llave=/^[a-z0-9]*[a-z][a-z0-9]*$/i.test(re.llave)?'@'+re.llave:re.llave;
 $('formal').textContent=ve.resumen;
 Promise.all([mujeres,hombres]).then(([m,h])=>$('lineal').append(...[m[0],h[0],m[1],h[1],m[2],h[2],m[3]].filter(Boolean).map(estampa)));
 $('verVestuario').onclick=()=>abre('Código de vestuario',el('p',ve.resumen,{className:'formal'}),
@@ -416,15 +424,15 @@ $('verVestuario').onclick=()=>abre('Código de vestuario',el('p',ve.resumen,{cla
  el('p',ve.reservados,{className:'reserva'}),el('p',ve.notas,{style:'font-size:18px'}));
 const regalos=()=>{const d=el('div','',{className:'grupo'}),texto=el('p',re.texto,{className:'cuento'});
  abre('Regalos',el('img','',{className:'escena',src:'arte/i_regalo.webp',alt:'',style:'max-width:170px'}),texto,d);
- qr.then(u=>{if(!u&&!re.llave)return;texto.textContent=re.textoQR;
+ qr.then(u=>{if(!u&&!llave)return;texto.textContent=re.textoQR;
   if(u){const nombre='qr-lluvia-de-sobres.'+u.split('.').pop(),archivo=fetch(u).then(r=>r.blob()).then(b=>new File([b],nombre,{type:b.type})).catch(()=>{});
    d.append(el('img','',{className:'qr',src:u,alt:'Código QR para la lluvia de sobres'}),el('p','Escanéalo con la app de tu banco. Si estás en el celular, guarda la imagen y ábrela desde allí.'),
     el('button','Guardar el QR',{type:'button',className:'btn lleno',onclick:async e=>{const b=e.currentTarget,f=await archivo;
      // en iPhone se guarda en Fotos desde compartir; en los demás queda en las descargas
      if(apple&&f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
      const a=el('a','',{href:u,download:nombre});d.append(a);a.click();a.remove();b.textContent='Quedó en tus descargas'}}))}
-  if(re.llave)d.append(el('p',u?'O envíalo a nuestra llave Bre-B:':'Envíalo a nuestra llave Bre-B:'),el('p',re.llave,{className:'llave'}),
-   el('button','Copiar la llave',{type:'button',className:'btn',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(re.llave);b.textContent='Llave copiada'}catch{getSelection().selectAllChildren(d.querySelector('.llave'))}}}))})};
+  if(llave)d.append(el('p',u?'O envíalo a nuestra llave Bre-B:':'Envíalo a nuestra llave Bre-B:'),el('p',llave,{className:'llave'}),
+   el('button','Copiar la llave',{type:'button',className:'btn',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(llave);b.textContent='Llave copiada'}catch{getSelection().selectAllChildren(d.querySelector('.llave'))}}}))})};
 const fichas=[
  ['Regalos','arte/i_regalo.webp',re.resumen,regalos],
  ['Cómo llegar','arte/t_llegada.webp',sitio,()=>abre('Cómo llegar',el('p',B.salon,{className:'sitio'}),el('p',B.lugar,{className:'hacienda'}),el('p',B.ciudad,{className:'ciudad'}),el('p',B.llegar+' '+B.parqueadero+'.',{className:'cuento'}),el('p',B.llegadaTexto,{className:'fecha'}),el('div','',{className:'btns'},el('a','Abrir en Google Maps',{className:'btn lleno',href:B.mapa,target:'_blank',rel:'noopener'})))],
@@ -436,11 +444,11 @@ for(const [t,i,r,f] of fichas)$('fichas').append(el('button','',{type:'button',c
 // Cada plano es una hoja de w por h. p = [x, y, ancho] de cada dibujo y [x, y, ancho, giro] de su letrero.
 // c = tramos del camino entre un dibujo y el siguiente. En la pausa son dos: se separan y se vuelven a juntar.
 const PLANOS=[
- {w:400,h:2946,f:1,t:24,x:[36,2806],p:[[[14,186,300],[24,384,280,-2]],[[96,506,292],[108,694,276,2]],[[24,806,168],[186,872,206,-4]],[[20,1102,360],[90,1376,220,0]],[[95,1502,210],[50,1716,300,0]],[[12,1872,330],[36,2080,290,-2]],[[66,2206,322],[88,2420,300,2]],[[74,2566,288],[74,2826,288,0]]],c:[["M322 338C331 341 339 343 348 347S362 356 365 364S370 381 371 390S372 408 371 417S366 435 359 440S343 445 335 441S322 429 322 420S327 403 335 399S352 395 358 400S369 414 373 422S379 439 381 448S384 466 383 475S379 492 375 499S368 516 364 524"],["M84 656C76 659 67 661 59 663S42 669 37 676S31 692 31 700S32 717 33 725S36 743 39 751S49 765 58 766S75 765 80 758S86 742 83 735S71 721 63 721S48 727 43 734S34 748 30 755S24 772 25 780S31 796 37 802S48 815 54 822"],["M206 985C215 986 223 987 232 987S249 989 257 990S274 991 283 993S299 995 308 996S325 999 333 999S352 1001 356 996S356 981 350 976S334 969 326 972S312 981 311 989S312 1006 319 1011S332 1021 339 1026S355 1036 358 1041S351 1050 343 1051S326 1051 318 1051S300 1051 292 1052S275 1054 267 1057S251 1064 244 1069S230 1078 223 1083S209 1093 202 1098"],["M178 1130C171 1124 165 1118 159 1112S146 1101 138 1097S121 1091 112 1091S95 1092 87 1095S70 1101 63 1106S50 1117 45 1124S35 1139 31 1147S23 1162 20 1171S16 1187 14 1196S12 1213 12 1222S12 1239 13 1248S16 1266 17 1275S21 1292 24 1300S30 1316 34 1324S42 1340 46 1347S56 1362 61 1369S72 1383 77 1390S89 1403 95 1409S108 1421 115 1427S128 1437 135 1442S150 1453 157 1458S172 1468 179 1473S193 1483 200 1488","M222 1130C229 1124 235 1118 241 1112S254 1101 262 1097S279 1091 288 1091S305 1092 313 1095S330 1101 337 1106S350 1117 355 1124S365 1139 369 1147S377 1162 380 1171S384 1187 386 1196S388 1213 388 1222S388 1239 387 1248S384 1266 383 1275S379 1292 376 1300S370 1316 366 1324S358 1340 354 1347S344 1362 339 1369S328 1383 323 1390S311 1403 305 1409S292 1421 285 1427S272 1437 265 1442S250 1453 243 1458S228 1468 221 1473S207 1483 200 1488"],["M318 1636C326 1640 334 1643 342 1646S358 1653 365 1658S376 1670 379 1678S385 1694 386 1703S388 1720 388 1729S387 1746 386 1755S384 1772 382 1781S378 1797 375 1805S365 1819 357 1820S340 1816 335 1809S331 1793 336 1786S349 1775 358 1776S372 1784 375 1791S382 1807 384 1816S386 1833 384 1841S376 1856 369 1861S353 1869 345 1872S330 1877 321 1879S304 1883 296 1884S279 1886 270 1888"],["M34 2084C30 2091 24 2099 21 2106S16 2123 17 2131S20 2148 22 2156S28 2172 32 2180S41 2195 49 2198S66 2198 72 2192S80 2178 78 2170S69 2156 61 2154S44 2155 39 2161S32 2177 31 2185S29 2203 30 2211S35 2227 42 2232S58 2237 66 2239S84 2242 92 2244"],["M62 2420C56 2427 50 2433 44 2439S33 2452 29 2460S23 2476 22 2485S22 2502 22 2511S24 2528 26 2536S29 2554 33 2561S44 2575 52 2575S69 2571 73 2564S78 2547 73 2540S61 2528 52 2529S37 2536 33 2544S28 2561 27 2569S24 2587 23 2595S21 2612 20 2621S18 2638 18 2647S18 2664 18 2673S19 2690 20 2699S22 2716 24 2725S27 2742 29 2750S32 2767 34 2776"]]},
- {w:1000,h:1890,f:1.22,t:30,x:[520,1740],p:[[[50,204,370],[70,452,330,-2]],[[590,214,350],[600,442,330,1.5]],[[112,600,190],[60,838,300,-2]],[[540,666,380],[610,958,240,0]],[[620,1094,220],[570,1320,320,0]],[[50,1040,400],[90,1296,320,-1.5]],[[60,1462,400],[90,1728,340,1.5]],[[566,1440,350],[571,1756,340,0]]],c:[["M430 338C439 338 447 338 456 337S473 335 480 331S495 322 501 316S514 305 520 299S531 286 534 278S538 261 534 253S523 240 515 238S498 237 491 242S480 255 479 263S482 280 487 287S498 300 504 306S517 317 524 321S539 330 548 331S564 329 571 325S586 316 594 312"],["M582 430C576 436 570 442 564 449S552 462 546 468S534 480 527 485S512 494 504 497S487 501 478 502S461 503 452 503S435 502 427 497S416 485 416 476S419 459 425 453S439 444 448 444S464 449 469 455S477 470 476 478S470 494 463 500S450 511 442 515S427 524 420 528S404 535 396 538S379 544 371 546S354 547 345 545S328 542 320 540S302 538 294 540S278 546 272 552S259 564 254 571S242 584 236 590"],["M326 664C335 664 343 664 352 665S369 665 378 664S395 661 403 658S419 651 427 647S442 639 449 635S464 625 470 619S481 606 483 598S482 581 477 574S464 562 456 561S439 563 432 568S422 582 421 590S424 607 429 614S442 625 450 629S465 637 473 641S490 647 498 648S515 651 524 649S540 642 546 637S559 625 566 620S579 608 586 603S601 596 609 594S626 590 635 589S652 588 661 589S678 591 686 595S700 604 705 611S714 626 718 633S726 649 731 656"],["M706 696C700 690 694 684 688 678S675 665 668 660S653 652 645 650S628 648 619 649S602 652 595 655S580 663 574 669S563 683 558 690S550 706 547 714S541 730 538 738S535 755 534 764S533 781 533 790S534 807 535 816S538 832 540 840S544 857 547 865S552 882 556 890S564 905 568 913S577 928 581 935S591 949 596 956S607 970 613 977S624 990 630 996S643 1007 649 1013S662 1024 669 1029S683 1040 689 1045S703 1056 710 1061S723 1072 730 1078","M754 696C760 690 766 684 772 678S785 665 792 660S807 652 815 650S832 648 841 649S858 652 865 655S880 663 886 669S897 683 902 690S910 706 913 714S919 730 922 738S925 755 926 764S927 781 927 790S926 807 925 816S922 832 920 840S916 857 913 865S908 882 904 890S896 905 892 913S883 928 879 935S869 949 864 956S853 970 847 977S836 990 830 996S817 1007 811 1013S798 1024 791 1029S777 1040 771 1045S757 1056 750 1061S737 1072 730 1078"],["M608 1236C599 1236 591 1238 582 1238S565 1237 556 1234S541 1227 533 1223S519 1213 512 1208S499 1196 494 1189S485 1174 486 1165S492 1149 498 1144S514 1137 522 1139S539 1147 543 1154S547 1171 544 1179S534 1193 527 1197S511 1204 502 1206S485 1209 477 1207S463 1198 459 1190S454 1174 452 1165S448 1148 446 1140"],["M56 1306C51 1313 46 1319 41 1326S30 1340 26 1347S22 1363 22 1372S24 1388 26 1396S31 1412 34 1420S42 1436 48 1441S64 1446 71 1443S85 1433 86 1425S85 1408 79 1402S65 1394 57 1395S43 1403 40 1410S35 1427 34 1436S33 1452 35 1461S40 1476 47 1481S63 1486 71 1487S88 1488 97 1488S114 1489 122 1490"],["M468 1652C477 1650 486 1649 494 1646S510 1639 515 1632S526 1618 531 1610S539 1594 542 1586S548 1569 548 1560S544 1543 537 1538S521 1531 512 1533S497 1542 494 1550S492 1567 497 1574S509 1588 516 1594S530 1604 537 1609S551 1620 557 1627S567 1641 566 1650S563 1668 560 1676S551 1691 545 1697S531 1709 524 1714"]]}];
+ {w:400,h:3078,f:1,t:24,x:[36,2938],p:[[[14,186,300],[24,384,280,-2]],[[96,506,292],[108,694,276,2]],[[24,806,168],[186,872,206,-4]],[[20,1102,360],[90,1376,220,0]],[[14,1500,372],[35,1820,330,0]],[[12,2004,330],[36,2212,290,-2]],[[66,2338,322],[88,2552,300,2]],[[74,2698,288],[74,2958,288,0]]],c:[["M322 338C331 341 339 343 348 347S362 356 365 364S370 381 371 390S372 408 371 417S366 435 359 440S343 445 335 441S322 429 322 420S327 403 335 399S352 395 358 400S369 414 373 422S379 439 381 448S384 466 383 475S379 492 375 499S368 516 364 524"],["M84 656C76 659 67 661 59 663S42 669 37 676S31 692 31 700S32 717 33 725S36 743 39 751S49 765 58 766S75 765 80 758S86 742 83 735S71 721 63 721S48 727 43 734S34 748 30 755S24 772 25 780S31 796 37 802S48 815 54 822"],["M206 985C215 986 223 987 232 987S249 989 257 990S274 991 283 993S299 995 308 996S325 999 333 999S352 1001 356 996S356 981 350 976S334 969 326 972S312 981 311 989S312 1006 319 1011S332 1021 339 1026S355 1036 358 1041S351 1050 343 1051S326 1051 318 1051S300 1051 292 1052S275 1054 267 1057S251 1064 244 1069S230 1078 223 1083S209 1093 202 1098"],["M178 1130C171 1124 165 1118 159 1112S146 1101 138 1097S121 1091 112 1091S95 1092 87 1095S70 1101 63 1106S50 1117 45 1124S35 1139 31 1147S23 1162 20 1171S16 1187 14 1196S12 1213 12 1222S12 1239 13 1248S16 1266 17 1275S21 1292 24 1300S30 1316 34 1324S42 1340 46 1347S56 1362 61 1369S72 1383 77 1390S89 1403 95 1409S108 1421 115 1427S128 1437 135 1442S150 1453 157 1458S172 1468 179 1473S193 1483 200 1488","M222 1130C229 1124 235 1118 241 1112S254 1101 262 1097S279 1091 288 1091S305 1092 313 1095S330 1101 337 1106S350 1117 355 1124S365 1139 369 1147S377 1162 380 1171S384 1187 386 1196S388 1213 388 1222S388 1239 387 1248S384 1266 383 1275S379 1292 376 1300S370 1316 366 1324S358 1340 354 1347S344 1362 339 1369S328 1383 323 1390S311 1403 305 1409S292 1421 285 1427S272 1437 265 1442S250 1453 243 1458S228 1468 221 1473S207 1483 200 1488"],["M372 1822C375 1830 378 1838 380 1847S385 1863 386 1871S387 1888 386 1897S384 1914 382 1923S379 1939 377 1947S371 1964 364 1969S348 1973 341 1968S331 1955 331 1947S339 1932 346 1929S363 1929 369 1934S378 1949 381 1957S385 1974 385 1982S380 1998 373 2002S357 2008 348 2011S331 2015 323 2016S306 2018 298 2019S281 2021 272 2022"],["M34 2216C30 2223 24 2231 21 2238S16 2255 17 2263S20 2280 22 2288S28 2304 32 2312S41 2327 49 2330S66 2330 72 2324S80 2310 78 2302S69 2288 61 2286S44 2287 39 2293S32 2309 31 2317S29 2335 30 2343S35 2359 42 2364S58 2369 66 2371S84 2374 92 2376"],["M62 2552C56 2559 50 2565 44 2571S33 2584 29 2592S23 2608 22 2617S22 2634 22 2643S24 2660 26 2668S29 2686 33 2693S44 2707 52 2707S69 2703 73 2696S78 2679 73 2672S61 2660 52 2661S37 2668 33 2676S28 2693 27 2701S24 2719 23 2727S21 2744 20 2753S18 2770 18 2779S18 2796 18 2805S19 2822 20 2831S22 2848 24 2857S27 2874 29 2882S32 2899 34 2908"]]},
+ {w:1000,h:2020,f:1.22,t:30,x:[520,1868],p:[[[50,204,370],[70,452,330,-2]],[[590,214,350],[600,442,330,1.5]],[[112,600,190],[60,838,300,-2]],[[540,666,380],[610,958,240,0]],[[528,1084,400],[548,1430,360,0]],[[40,1076,400],[80,1332,320,-1.5]],[[60,1542,400],[90,1808,340,1.5]],[[566,1570,350],[571,1886,340,0]]],c:[["M430 338C439 338 447 338 456 337S473 335 480 331S495 322 501 316S514 305 520 299S531 286 534 278S538 261 534 253S523 240 515 238S498 237 491 242S480 255 479 263S482 280 487 287S498 300 504 306S517 317 524 321S539 330 548 331S564 329 571 325S586 316 594 312"],["M582 430C576 436 570 442 564 449S552 462 546 468S534 480 527 485S512 494 504 497S487 501 478 502S461 503 452 503S435 502 427 497S416 485 416 476S419 459 425 453S439 444 448 444S464 449 469 455S477 470 476 478S470 494 463 500S450 511 442 515S427 524 420 528S404 535 396 538S379 544 371 546S354 547 345 545S328 542 320 540S302 538 294 540S278 546 272 552S259 564 254 571S242 584 236 590"],["M326 664C335 664 343 664 352 665S369 665 378 664S395 661 403 658S419 651 427 647S442 639 449 635S464 625 470 619S481 606 483 598S482 581 477 574S464 562 456 561S439 563 432 568S422 582 421 590S424 607 429 614S442 625 450 629S465 637 473 641S490 647 498 648S515 651 524 649S540 642 546 637S559 625 566 620S579 608 586 603S601 596 609 594S626 590 635 589S652 588 661 589S678 591 686 595S700 604 705 611S714 626 718 633S726 649 731 656"],["M706 696C700 690 694 684 688 678S675 665 668 660S653 652 645 650S628 648 619 649S602 652 595 655S580 663 574 669S563 683 558 690S550 706 547 714S541 730 538 738S535 755 534 764S533 781 533 790S534 807 535 816S538 832 540 840S544 857 547 865S552 882 556 890S564 905 568 913S577 928 581 935S591 949 596 956S607 970 613 977S624 990 630 996S643 1007 649 1013S662 1024 669 1029S683 1040 689 1045S703 1056 710 1061S723 1072 730 1078","M754 696C760 690 766 684 772 678S785 665 792 660S807 652 815 650S832 648 841 649S858 652 865 655S880 663 886 669S897 683 902 690S910 706 913 714S919 730 922 738S925 755 926 764S927 781 927 790S926 807 925 816S922 832 920 840S916 857 913 865S908 882 904 890S896 905 892 913S883 928 879 935S869 949 864 956S853 970 847 977S836 990 830 996S817 1007 811 1013S798 1024 791 1029S777 1040 771 1045S757 1056 750 1061S737 1072 730 1078"],["M524 1392C516 1391 507 1390 501 1385S491 1372 487 1365S480 1349 477 1341S471 1325 469 1317S465 1301 465 1293S469 1277 476 1275S493 1275 500 1280S510 1293 510 1301S505 1317 499 1321S483 1328 476 1325S465 1314 467 1305S471 1289 474 1281S479 1265 481 1257S486 1241 486 1233S485 1216 480 1209S468 1197 461 1192S448 1182 442 1176"],["M52 1342C47 1349 42 1356 37 1363S27 1377 24 1385S20 1401 20 1410S21 1427 23 1436S27 1452 29 1460S35 1477 40 1484S52 1496 61 1495S77 1490 81 1483S86 1467 82 1459S71 1446 63 1445S46 1447 41 1453S34 1469 33 1478S31 1495 31 1504S31 1520 34 1528S41 1544 48 1549S64 1556 72 1558S89 1562 97 1563S114 1567 122 1570"],["M468 1732C477 1731 485 1730 494 1728S509 1723 515 1717S526 1703 530 1695S538 1680 541 1672S547 1655 547 1646S546 1630 541 1624S527 1614 519 1614S502 1619 497 1626S491 1642 494 1650S503 1664 508 1670S521 1682 527 1688S540 1699 546 1706S558 1718 562 1725S567 1741 567 1750S565 1767 562 1776S556 1792 553 1800S545 1815 540 1821S529 1835 524 1842"]]}];
 const L=$('lienzo'),ruta=$('ruta'),mitades=[...$('marca').children];let plano,tramos=[],tabla=[],largo=0,va=0,meta=0,anda=0;
 const paradas=B.historia.map((h,i)=>{const b=el('button','',{type:'button',className:'parada'},el('img','',{src:h.dibujo,alt:''}),el('span','',{},el('b',h.titulo),...[h.lugar,h.fecha].filter(Boolean).map(t=>el('i',t))));
- b.onclick=()=>abre(h.titulo,el('p',[h.lugar,h.fecha].filter(Boolean).join('\n'),{className:'fecha grande'}),el('img','',{className:'escena',src:h.dibujo,alt:''}),h.texto&&el('p',h.texto,{className:'cuento'}),h.foto&&(()=>{const i=el('img','',{src:h.foto,alt:pareja});i.style.filter=B.filtroFotos;return el('div','',{className:'foto'},i)})(),
+ b.onclick=()=>abre(h.titulo,el('p',[h.lugar,h.fecha].filter(Boolean).join('\n'),{className:'fecha grande'}),el('img','',{className:'escena',src:h.dibujo,alt:''}),h.texto&&el('p',h.texto,{className:'cuento'}),h.detalle&&el('img','',{className:'escena',src:h.detalle,alt:'',style:'max-width:230px'}),h.foto&&el('div','',{className:'foto'},el('img','',{src:h.foto,alt:pareja})),
   i===B.historia.length-1&&el('a','Confirmar asistencia',{className:'btn lleno',href:'#confirmar',onclick:e=>{e.preventDefault();cierra();setTimeout(()=>$('confirmar').scrollIntoView(),60)}}));
  L.append(b);return b});
 const traza=()=>{const w=L.clientWidth,P=PLANOS[w>=700?1:0],u=w/P.w;if(plano===P&&L.dataset.w==w)return;plano=P;L.dataset.w=w;
@@ -526,7 +534,9 @@ tic();setInterval(tic,1e3);
 // ---------- Invitado y confirmación ----------
 const muestra=!B.api;let cupos=0,nombre='';$('paraquien').textContent='ti';$('personal').textContent=B.personal;
 const invitado=d=>{cupos=d.cupos;nombre=d.nombre;$('para').textContent='Para '+nombre;$('paraquien').textContent=nombre;$('personal').textContent=(cupos>1?B.personalVarios:B.personal).replace('{cupos}',cupos);
- todos('.varios').forEach(e=>e.hidden=cupos<2);
+ $('para').classList.toggle('largo',nombre.length>20);todos('.varios').forEach(e=>e.hidden=cupos<2);
+ if(cupos>1){document.querySelector('[data-t=texto]').textContent=B.textoVarios||B.texto;$('va-si').nextSibling.data='Sí, ahí estaremos';$('va-no').nextSibling.data='No podremos ir';
+  $('titulo').textContent='¿Nos acompañan?';$('plazo').textContent=$('plazo').textContent.replace('confirma ','confirmen ')}
  $('asisten').replaceChildren(...Array.from({length:cupos},(_,k)=>new Option(k+1,k+1)));$('asisten').value=d.asisten||cupos;
  if(d.nombres)$('nombres').value=d.nombres;
  if(d.respuesta){$(d.respuesta==='No'?'va-no':'va-si').checked=true;$('aviso').textContent='Ya tenemos tu respuesta. Si algo cambió, puedes enviarla de nuevo.';ver()}};

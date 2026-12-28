@@ -2,9 +2,10 @@
 // Este archivo es PÚBLICO en GitHub: no pongas nombres ni teléfonos de invitados.
 window.BODA = {
   novios: ["Angie", "David"],
-  frase: "Buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.",
-  fraseCita: "Mateo 6:33",
+  frase: "Busquen el reino de Dios por encima de todo lo demás y lleven una vida justa, y él les dará todo lo que necesiten.",
+  fraseCita: "Mateo 6:33 (NTV)",
   texto: "Nos casamos, y nos hace muy felices invitarte a celebrarlo con nosotros.",
+  textoVarios: "Nos casamos, y nos hace muy felices invitarlos a celebrarlo con nosotros.",  // cuando la invitación es para dos o más
 
   // Canción: sube tu archivo a la carpeta "musica" con el nombre cancion.mp3. Vacío = sin música.
   musica: "musica/cancion.mp3",
@@ -29,7 +30,7 @@ window.BODA = {
   personalVarios: "Esta invitación es personal: los {cupos} lugares reservados son solo para ustedes. No podremos recibir más acompañantes ni niños.",
 
   // Nuestra historia: las paradas del mapa, en orden. La cuarta es la pausa, donde el camino se separa.
-  // "foto" y "texto" son opcionales y solo se ven al tocar el dibujo.
+  // "foto", "texto" y "detalle" (otro dibujo, más pequeño) son opcionales y solo se ven al tocar el dibujo. Las fotos salen a color.
   historia: [
     { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg", foto: "",
       texto: "En la sede Bogotá. Aquí empieza el mapa." },
@@ -38,8 +39,8 @@ window.BODA = {
     { titulo: "Novios", lugar: "", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg", foto: "", texto: "" },
     { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg", foto: "",
       texto: "Tomamos caminos distintos, y cada uno creció por su lado." },
-    { titulo: "Nos reencontramos", lugar: "", fecha: "Octubre de 2022", dibujo: "arte/h5.svg", foto: "",
-      texto: "Los dos caminos se volvieron a juntar." },
+    { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg", foto: "", detalle: "arte/pizza.svg",
+      texto: "David iba bajando la rampa y Angie iba subiendo. Volvernos a encontrar fue un milagro. Nos fuimos a comer pizza y juguito, y ese fue nuestro reencuentro." },
     { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", foto: "fotos/3-playa.jpg",
       texto: "Un viaje, el mar y este atardecer." },
     { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", foto: "fotos/2-anillo.jpg",
@@ -84,7 +85,7 @@ window.BODA = {
 
   // {confirmarAntes} y {llegadaTexto} se reemplazan solos por los datos de arriba.
   preguntas: [
-    ["¿Puedo llevar acompañante?", "La invitación es personal y el lugar es solo para ti."],
+    ["¿Puedo llevar acompañante?", "La invitación es personal: los lugares son solo para quienes aparecen en ella."],
     ["¿Pueden ir niños?", "Esta vez no podremos recibir niños. Gracias por entendernos."],
     ["¿Dónde es la celebración?", "En el Salón Garden de la Hacienda La Victoria, en Subachoque, Cundinamarca."],
     ["¿A qué hora debo llegar?", "{llegadaTexto} La ceremonia empieza a las 12:00 m."],

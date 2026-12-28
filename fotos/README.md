@@ -1,6 +1,6 @@
 # Cuál foto va en cada lugar
 
-Para cambiar una, sube otra con el **mismo nombre** (*Add file*, *Upload files*). La página las pone en blanco y negro sola.
+Para cambiar una, sube otra con el **mismo nombre** (*Add file*, *Upload files*). La página les pone sola el blanco y negro y el borde rasgado; en las ventanas del mapa salen a color.
 
 | Archivo | Dónde se ve | Forma |
 | --- | --- | --- |
