@@ -236,7 +236,7 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .hoja .sitio{font-size:clamp(42px,11.6vw,58px)}
 .firma{border-top:1.5px solid var(--salvia);padding-top:18px;margin-top:14px;width:100%;font:600 17px/1.5 Figtree,sans-serif;color:var(--terra2)}
 .firma b{display:block;font:400 34px/1.15 var(--letra);color:var(--oliva2)}
-.qr{width:min(76vw,290px);background:#fff;padding:14px;box-shadow:var(--sombra)}
+.qr{width:min(84vw,420px);max-width:none;margin:0 -14px;background:#fff;padding:6px;box-shadow:var(--sombra)}
 .llave{font:600 20px Figtree,sans-serif;padding:12px 18px;border:1.5px dashed var(--oliva);user-select:all;overflow-wrap:anywhere}
 
 /* ---------- Confirmar ---------- */
@@ -372,7 +372,8 @@ $('verMapa').href=B.mapa;$('parque').lastElementChild.textContent=B.parqueadero;
 const utc=s=>new Date(s).toISOString().replace(/[-:]|\.\d+/g,'');
 $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Boda de '+B.novios.join(' y '),dates:utc(B.ceremonia)+'/'+utc(B.fin),details:'Llegada: '+B.llegadaTexto,location:sitio+', '+B.ciudad});
 // en iPhone y iPad el archivo .ics abre directamente el calendario del teléfono
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){$('cal').href='boda.ics';$('cal').removeAttribute('target')}
+const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(apple){$('cal').href='boda.ics';$('cal').removeAttribute('target')}
 if(B.confirmarAntes){$('plazo').textContent='Por favor confirma antes del '+B.confirmarAntes+'.';$('plazo').hidden=false}
 const horas=t=>t.replace(/ (a|p)\. m\./g,'\u00a0$1.\u00a0m.').replace(/ m\./g,'\u00a0m.');   // "a. m." no se parte en dos líneas
 for(const [h,t,d] of B.programa)$('programa').append(el('li','',{},d?el('img','',{src:d,alt:'',loading:'lazy'}):'',el('div','',{},el('b',horas(h)),el('i',t))));
@@ -418,9 +419,10 @@ const regalos=()=>{const d=el('div','',{className:'grupo'}),texto=el('p',re.text
  qr.then(u=>{if(!u&&!re.llave)return;texto.textContent=re.textoQR;
   if(u){const nombre='qr-lluvia-de-sobres.'+u.split('.').pop(),archivo=fetch(u).then(r=>r.blob()).then(b=>new File([b],nombre,{type:b.type})).catch(()=>{});
    d.append(el('img','',{className:'qr',src:u,alt:'Código QR para la lluvia de sobres'}),el('p','Escanéalo con la app de tu banco. Si estás en el celular, guarda la imagen y ábrela desde allí.'),
-    el('button','Guardar el QR',{type:'button',className:'btn lleno',onclick:async()=>{const f=await archivo;
-     if(f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
-     const a=el('a','',{href:u,download:nombre});d.append(a);a.click();a.remove()}}))}
+    el('button','Guardar el QR',{type:'button',className:'btn lleno',onclick:async e=>{const b=e.currentTarget,f=await archivo;
+     // en iPhone se guarda en Fotos desde compartir; en los demás queda en las descargas
+     if(apple&&f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+     const a=el('a','',{href:u,download:nombre});d.append(a);a.click();a.remove();b.textContent='Quedó en tus descargas'}}))}
   if(re.llave)d.append(el('p',u?'O envíalo a nuestra llave Bre-B:':'Envíalo a nuestra llave Bre-B:'),el('p',re.llave,{className:'llave'}),
    el('button','Copiar la llave',{type:'button',className:'btn',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(re.llave);b.textContent='Llave copiada'}catch{getSelection().selectAllChildren(d.querySelector('.llave'))}}}))})};
 const fichas=[
