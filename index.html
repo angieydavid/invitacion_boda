@@ -51,6 +51,8 @@ button{font:inherit;color:inherit}
 #para{font:400 clamp(38px,10.5vw,52px)/1.1 var(--letra);color:var(--oliva2);text-align:center;padding:0 20px;min-height:1.1em}
 #toca{font:600 16px Figtree,sans-serif;color:var(--oliva2)}
 #abrir{all:unset;cursor:pointer;position:relative;width:88vw;width:min(88vw,500px,74svh);aspect-ratio:1100/775;perspective:1500px;-webkit-tap-highlight-color:transparent}
+#sobre:not(.listo) :is(#abrir,.flor){opacity:0}
+#abrir,#sobre>.flor{transition:opacity .8s}
 #abrir:focus-visible{outline:3px solid var(--terra);outline-offset:12px}
 #abrir>*{position:absolute}
 #abrir>img,.solapa>img{width:100%}
@@ -144,7 +146,7 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 #programa::before{content:"";position:absolute;left:15px;top:4px;bottom:4px;width:1.5px;background:var(--terra)}
 #programa li{position:relative;display:grid;grid-template-columns:clamp(100px,27vw,190px) 1fr;gap:clamp(10px,3.5vw,30px);align-items:center;padding:14px 0 14px 44px}
 #programa li::before{content:"";position:absolute;left:10.5px;top:50%;width:10px;height:10px;background:var(--terra);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 4px var(--papel)}
-#programa img{width:100%;max-height:120px;object-fit:contain}
+#programa img{width:100%;max-height:130px;aspect-ratio:34/24;object-fit:contain}
 #programa b{display:block;font:700 clamp(18px,5vw,25px)/1.15 var(--serif);font-variant-numeric:lining-nums}
 #programa i{display:block;font:italic 500 clamp(25px,7vw,32px)/1.15 var(--serif);color:var(--terra2)}
 
@@ -424,6 +426,8 @@ A.onclick=()=>{if(abierto)return;abierto=true;toca(true);
  S.querySelectorAll('.flor').forEach(f=>anima(f,[{opacity:1},{opacity:0}],600,3000));
  anima(S,[{opacity:1},{opacity:0}],420,3640).onfinish=termina};
 $('otra').onclick=()=>{scrollTo({top:0,behavior:'instant'});vivas.forEach(a=>a.cancel());vivas=[];abierto=false;bolsa.style.overflow='';S.classList.remove('ido');document.body.classList.add('cerrado');bm.hidden=true;toca(false);mide()};
+// el sobre aparece completo, cuando ya cargaron sus dibujos (o a los 4 segundos)
+Promise.race([Promise.all([...S.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>S.classList.add('listo'));
 mide();addEventListener('resize',()=>abierto||mide());document.fonts?.ready.then(()=>abierto||mide());
 
 // ---------- Conteo regresivo ----------
