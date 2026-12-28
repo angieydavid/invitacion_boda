@@ -17,5 +17,5 @@ window.BODA = {
   confirmarAntes: "",   // ej.: "13 de mayo". Vacío = no se muestra.
   vestimenta: "",       // Vacío = no se muestra.
   regalos: "",          // Vacío = no se muestra.
-  api: ""               // URL de Apps Script (termina en /exec). Vacío = modo muestra, no guarda nada.
+  api: "https://script.google.com/macros/s/AKfycbzfUxMydgLN9_J3fdn8x2hcbLnkdlizloFQD5eYWqb0qR9A4VSWm15HUw4YvBWtgF0F5g/exec"               // URL de Apps Script (termina en /exec). Vacío = modo muestra, no guarda nada.
 };
