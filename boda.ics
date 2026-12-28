@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Angie y David//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-angie-david-20270613@davidalejoagudelo.github.io
+DTSTAMP:20261228T210000Z
+DTSTART:20270613T170000Z
+DTEND:20270613T220000Z
+SUMMARY:Boda de Angie y David
+LOCATION:Salón Garden\, Hacienda La Victoria\, Subachoque\,
+  Cundinamarca
+DESCRIPTION:Llegada entre las 11:00 y las 11:30 a. m.
+END:VEVENT
+END:VCALENDAR

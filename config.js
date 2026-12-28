@@ -10,36 +10,42 @@ window.BODA = {
   musica: "musica/cancion.mp3",
   musicaDesde: 1.1,  // segundo en el que empieza a sonar
 
+  // Si cambias la fecha o la hora, cámbialas también en boda.ics (el calendario de los iPhone).
   ceremonia: "2027-06-13T12:00:00-05:00",   // hora a la que llega a cero el conteo
   fin: "2027-06-13T17:00:00-05:00",         // solo para el calendario
   fechaTexto: "Domingo 13 de junio de 2027",
   llegadaTexto: "Entre las 11:00 y las 11:30 a. m.",
   confirmarAntes: "14 de marzo de 2027",
 
-  lugar: "Hacienda La Victoria",
   salon: "Salón Garden",
+  lugar: "Hacienda La Victoria",
   ciudad: "Subachoque, Cundinamarca",
   mapa: "https://www.google.com/maps/search/?api=1&query=Hacienda+La+Victoria+Subachoque+Cundinamarca",
   parqueadero: "Hay parqueadero en la hacienda",
   llegar: "Cada invitado llega por su cuenta.",
 
-  personal: "Esta invitación es personal: el lugar reservado es solo para ti. No podremos recibir acompañantes ni niños.",
+  // Tarjeta del invitado. La segunda se usa cuando la invitación tiene más de un cupo.
+  personal: "Esta invitación es personal: el lugar reservado es solo para ti. No podremos recibir acompañantes ni niños.",
+  personalVarios: "Esta invitación es personal: los {cupos} lugares reservados son solo para ustedes. No podremos recibir más acompañantes ni niños.",
 
-  // Nuestra historia: las paradas del mapa, en orden. La última es la X.
-  // "foto" es opcional y solo se ve al tocar la parada.
+  // Nuestra historia: las paradas del mapa, en orden. La cuarta es la pausa, donde el camino se separa.
+  // "foto" y "texto" son opcionales y solo se ven al tocar el dibujo.
   historia: [
-    { titulo: "Nos conocimos", fecha: "2018", dibujo: "arte/h1.svg", foto: "",
+    { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg", foto: "",
       texto: "En la Universidad Nacional, sede Bogotá. Aquí empieza el mapa." },
-    { titulo: "Primera salida", fecha: "Marzo de 2019", dibujo: "arte/h2.svg", foto: "",
-      texto: "Fuimos a la Torre Colpatria, con Bogotá a nuestros pies." },
-    { titulo: "Novios", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg", foto: "",
-      texto: "La nota venía escondida dentro de un globo. A Angie le tocó explotarlo." },
-    { titulo: "Santa Marta", fecha: "Junio de 2025", dibujo: "arte/h4.svg", foto: "fotos/3-playa.jpg",
+    { titulo: "Primera salida", lugar: "Torre Colpatria", fecha: "Marzo de 2019", dibujo: "arte/h2.svg", foto: "",
+      texto: "Con Bogotá a nuestros pies." },
+    { titulo: "Novios", lugar: "", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg", foto: "", texto: "" },
+    { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg", foto: "",
+      texto: "Tomamos caminos distintos, y cada uno creció por su lado." },
+    { titulo: "Nos reencontramos", lugar: "", fecha: "Octubre de 2022", dibujo: "arte/h5.svg", foto: "",
+      texto: "Los dos caminos se volvieron a juntar." },
+    { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", foto: "fotos/3-playa.jpg",
       texto: "Un viaje, el mar y este atardecer." },
-    { titulo: "La pedida de mano", fecha: "7 de febrero de 2026", dibujo: "arte/h5.svg", foto: "fotos/2-anillo.jpg",
+    { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", foto: "fotos/2-anillo.jpg",
       texto: "En Barranquilla. La respuesta fue sí." },
-    { titulo: "La X marca el lugar", fecha: "13 de junio de 2027", dibujo: "arte/h6.svg", foto: "",
-      texto: "Nuestra boda, en la Hacienda La Victoria. Aquí queremos verte." },
+    { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg", foto: "",
+      texto: "La X marca el lugar: el Salón Garden de la Hacienda La Victoria. Aquí queremos verte." },
   ],
 
   programa: [
@@ -49,27 +55,41 @@ window.BODA = {
     ["2:00 a 5:00 p. m.", "Actividades", "arte/t_actividades.webp"],
   ],
 
+  // Las imágenes de ejemplo salen solas de las carpetas vestuario/mujeres y vestuario/hombres.
   vestuario: {
     resumen: "Formal campestre",
-    ella: "Vestido largo o midi, o pantalón y blusa formal",
-    el: "Pantalón de dril o lino y camisa lisa",
-    colores: [["#8f9d78", "Salvia"], ["#8a9ea9", "Azul gris"], ["#c07f64", "Terracota"], ["#2f4256", "Azul noche"]],
+    mujeres: "Vestido largo o midi, enterizo, o pantalón con blusa formal. Lo importante es que te sientas cómoda y bonita. Sin escote profundo.",
+    mujeresNota: "Recomendación importante: tacón grueso, porque hay césped.",
+    hombres: "Traje formal, o saco con pantalón de vestir. La corbata es opcional y no hace falta smoking.",
+    hombresNota: "El saco sí es importante: camisa y pantalón solos no bastan.",
+    paletaTexto: "Son ideas para inspirarte, no una regla. Cualquier tono parecido queda muy bien.",
+    paleta: [
+      ["Azules", [["#a9c0d2", "Cielo"], ["#8a9ea9", "Azul gris"], ["#567a9b", "Acero"], ["#2f4256", "Azul noche"]]],
+      ["Verdes", [["#bcc8a8", "Eucalipto"], ["#8f9d78", "Salvia"], ["#7c874b", "Oliva"], ["#4a5a3b", "Bosque"]]],
+      ["Naranjas y amarillos", [["#ecd290", "Mantequilla"], ["#d9a945", "Mostaza"], ["#e0a07a", "Durazno"], ["#bd6f4e", "Terracota"]]],
+      ["Rosados y morados", [["#e5bcb3", "Rosa palo"], ["#c4878a", "Rosa viejo"], ["#a78bab", "Lavanda"], ["#6b4a68", "Ciruela"]]],
+    ],
     reservados: "Se reservan el blanco, el hueso y el marfil para la novia.",
-    notas: "Hay césped: ve con tacón ancho o zapato plano. Lleva un abrigo, porque en Subachoque hace frío.",
+    notas: "Lleva un abrigo, porque en Subachoque hace frío.",
   },
+
+  // El QR aparece solo cuando hay una imagen en la carpeta "regalos".
+  // "llave" es la llave Bre-B que el invitado podrá copiar. Usa una que empiece con @, no la cédula ni el celular.
   regalos: {
     resumen: "Lluvia de sobres",
     texto: "Tu compañía es lo más importante. Si quieres darnos un detalle, tendremos lluvia de sobres.",
+    textoQR: "Tu compañía es lo más importante. Si quieres darnos un detalle, nuestra lluvia de sobres es por aquí.",
+    llave: "",
   },
 
   // {confirmarAntes} y {llegadaTexto} se reemplazan solos por los datos de arriba.
   preguntas: [
     ["¿Puedo llevar acompañante?", "La invitación es personal y el lugar es solo para ti."],
     ["¿Pueden ir niños?", "Esta vez no podremos recibir niños. Gracias por entendernos."],
+    ["¿Dónde es la celebración?", "En el Salón Garden de la Hacienda La Victoria, en Subachoque, Cundinamarca."],
     ["¿A qué hora debo llegar?", "{llegadaTexto} La ceremonia empieza a las 12:00 m."],
     ["¿Hay parqueadero?", "Sí, hay parqueadero en la hacienda."],
     ["¿Habrá licor?", "No. Celebraremos sin licor y te agradecemos no ingresar bebidas alcohólicas."],
-    ["¿Y si tengo una alergia o no como algo?", "Cuéntanos en el formulario de confirmación."],
     ["¿Hasta cuándo puedo confirmar?", "Hasta el {confirmarAntes}. Si algo cambia, abre tu mismo enlace y envía la respuesta de nuevo."],
   ],
 
