@@ -7,8 +7,8 @@ window.BODA = {
   texto: "Nos casamos, y nos hace muy felices invitarte a celebrarlo con nosotros.",
   textoVarios: "Nos casamos, y nos hace muy felices invitarlos a celebrarlo con nosotros.",  // cuando la invitación es para dos o más
 
-  // Canción: sube tu archivo a la carpeta "musica" con el nombre cancion.mp3. Vacío = sin música.
-  musica: "musica/cancion.mp3",
+  // Canción: el archivo que está en la carpeta "musica". Si suben otra como cancion.mp3, esa manda. Vacío = sin música.
+  musica: "musica/cancion.mp3.mp3",
   musicaDesde: 1.1,  // segundo en el que empieza a sonar
 
   // Si cambias la fecha o la hora, cámbialas también en boda.ics (el calendario de los iPhone).

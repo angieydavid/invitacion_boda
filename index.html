@@ -361,7 +361,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -481,11 +481,25 @@ const marcas=[...todos('#marcas a')],zona=new IntersectionObserver(l=>l.forEach(
 marcas.forEach(a=>zona.observe($(a.hash.slice(1))));
 
 // ---------- Música ----------
-const bm=$('musica'),audio=B.musica?new Audio():null;let suena=false,sinTema=!audio,tema=B.musica;
-// Windows esconde la extensión y el archivo puede quedar como cancion.mp3.mp3: sirve con los dos nombres
-if(audio)(async()=>{for(const u of [B.musica,B.musica+'.mp3'])try{if((await fetch(u,{method:'HEAD',cache:'no-store'})).ok)return tema=u}catch{}})();
-const toca=on=>{if(!audio)return;suena=on;bm.setAttribute('aria-pressed',on);if(on){if(!audio.src){audio.src=tema;audio.onloadedmetadata=()=>{audio.currentTime=B.musicaDesde||0}}audio.loop=true;audio.volume=.6;audio.play().catch(()=>{suena=false;bm.setAttribute('aria-pressed',false)})}else audio.pause()};
-if(audio){audio.preload='none';audio.onerror=()=>{sinTema=bm.hidden=true};bm.onclick=()=>toca(!suena);document.addEventListener('visibilitychange',()=>{if(!suena)return;document.hidden?audio.pause():audio.play().catch(()=>{})})}
+// En config.js va el nombre del archivo. Si además hay un cancion.mp3, ese manda (Windows esconde la extensión y lo guarda como cancion.mp3.mp3).
+// Si un nombre falla se prueba el otro, y si el navegador pide otro toque, la canción arranca con el siguiente.
+const bm=$('musica'),audio=B.musica?new Audio():null,gestos=['pointerup','touchend','keydown'];
+let quiere=false,sinTema=!audio,fallas=0,vez=0,nombres=[],busca=Promise.resolve();
+const ponTema=()=>{if(audio&&!audio.src)audio.src=nombres[0]},notaOn=on=>bm.setAttribute('aria-pressed',on);
+const suena=()=>{const n=++vez;ponTema();audio.play().catch(e=>{if(n!==vez||!quiere||e.name!=='NotAllowedError')return;notaOn(false);gestos.forEach(g=>addEventListener(g,otroToque,true))})};
+const otroToque=e=>{if(bm.contains(e.target))return;gestos.forEach(g=>removeEventListener(g,otroToque,true));if(quiere&&audio.paused)suena()};
+const toca=on=>{if(!audio)return;quiere=on;notaOn(on);on?suena():audio.pause()};
+if(audio){
+ const corta=B.musica.replace(/(\.mp3)+$/i,'.mp3'),larga=corta+'.mp3';nombres=B.musica===corta?[corta,larga]:[larga,corta];
+ if(B.musica!==corta)busca=fetch(corta,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok&&!audio.src)nombres=[corta,larga]}).catch(()=>{});
+ audio.preload='auto';audio.loop=true;audio.volume=.6;
+ audio.onloadedmetadata=()=>{audio.currentTime=B.musicaDesde||0};
+ audio.onplaying=()=>{fallas=0;notaOn(true)};
+ audio.onpause=()=>{if(quiere&&!document.hidden)notaOn(quiere=false)};
+ audio.onerror=()=>{if(++fallas>6){sinTema=bm.hidden=true;return}setTimeout(()=>{nombres.reverse();audio.src=nombres[0];if(quiere)suena()},fallas>1?fallas*500:0)};
+ bm.onclick=()=>toca(!quiere||audio.paused);
+ document.addEventListener('visibilitychange',()=>{if(quiere)document.hidden?audio.pause():suena()});
+}
 
 // ---------- Abrir el sobre ----------
 const S=$('sobre'),A=$('abrir'),bolsa=$('bolsa'),tarjeta=$('tarjeta'),uno=s=>A.querySelector(s);
@@ -523,7 +537,7 @@ A.onclick=()=>{if(abierto)return;abierto=true;toca(true);
  anima(S,[{opacity:1},{opacity:0}],420,3640).onfinish=termina};
 $('otra').onclick=()=>{scrollTo({top:0,behavior:'instant'});vivas.forEach(a=>a.cancel());vivas=[];abierto=false;bolsa.style.overflow='';S.classList.remove('ido');document.body.classList.add('cerrado');bm.hidden=true;toca(false);mide()};
 // el sobre aparece completo, cuando ya cargaron sus dibujos (o a los 4 segundos)
-Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),document.fonts.load('30px "Pinyon Script"','P'),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>S.classList.add('listo'));
+Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),document.fonts.load('30px "Pinyon Script"','P'),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{S.classList.add('listo');busca.then(ponTema)});
 mide();addEventListener('resize',()=>abierto||mide());document.fonts?.ready.then(()=>abierto||mide());
 
 // ---------- Conteo regresivo ----------
