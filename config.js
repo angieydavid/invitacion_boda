@@ -79,7 +79,7 @@ window.BODA = {
     resumen: "Lluvia de sobres",
     texto: "Tu compañía es lo más importante. Si quieres darnos un detalle, tendremos lluvia de sobres.",
     textoQR: "Tu compañía es lo más importante. Si quieres darnos un detalle, nuestra lluvia de sobres es por aquí.",
-    llave: "",
+    llave: "TXX220",
   },
 
   // {confirmarAntes} y {llegadaTexto} se reemplazan solos por los datos de arriba.
