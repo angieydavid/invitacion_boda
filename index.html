@@ -51,8 +51,10 @@ button{font:inherit;color:inherit}
 #para{font:400 clamp(38px,10.5vw,52px)/1.1 var(--letra);color:var(--oliva2);text-align:center;padding:0 20px;min-height:1.1em}
 #toca{font:600 16px Figtree,sans-serif;color:var(--oliva2)}
 #abrir{all:unset;cursor:pointer;position:relative;width:88vw;width:min(88vw,500px,74svh);aspect-ratio:1100/775;perspective:1500px;-webkit-tap-highlight-color:transparent}
-#sobre:not(.listo) :is(#abrir,.flor){opacity:0}
-#abrir,#sobre>.flor{transition:opacity .8s}
+#sobre:not(.listo)>*{opacity:0}
+#sobre>*{transition:opacity .8s}
+#sobre:not(.listo)::after{content:"Preparando tu invitación…";position:absolute;inset:0;display:grid;place-items:center;font:italic 500 21px var(--serif);opacity:0;animation:espera .6s .9s forwards}
+@keyframes espera{to{opacity:.8}}
 #abrir:focus-visible{outline:3px solid var(--terra);outline-offset:12px}
 #abrir>*{position:absolute}
 #abrir>img,.solapa>img{width:100%}
@@ -176,6 +178,7 @@ dialog::backdrop{background:rgba(43,48,34,.62)}
 dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 @keyframes sale{from{opacity:0;transform:translateY(40px) scale(.95)}}
 .hoja{position:relative;width:min(92vw,560px);margin:max(64px,9vh) auto 50px;padding:62px clamp(20px,6vw,44px) 40px;text-align:center;display:grid;gap:16px;justify-items:center}
+.hoja:focus{outline:0}
 .hoja>.lacre{position:absolute;top:-44px;left:50%;width:92px;margin-left:-46px;filter:drop-shadow(0 4px 4px rgba(51,40,30,.45))}
 .hoja h2{font-size:clamp(42px,11.5vw,56px)}
 .hoja h3{font:700 23px/1.2 var(--serif);color:var(--oliva2);margin-top:8px}
@@ -304,7 +307,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 </main>
 <section class="pie"><div id="contacto"></div><button id="otra">Ver el sobre otra vez</button><small>Croquis de la universidad con datos de © colaboradores de OpenStreetMap</small></section>
 
-<dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja"></div></dialog>
+<dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
 <script src="config.js?v=4"></script>
 <script>
@@ -418,16 +421,15 @@ A.onclick=()=>{if(abierto)return;abierto=true;toca(true);
  anima(uno('.bajo'),[{opacity:.42,transform:'none'},{opacity:0,transform:'translateY(9%) scaleY(1.12)'}],520,480);
  // 3. la tarjeta sale (y el sobre baja un poco para que quepa)
  anima(A,[{transform:'none'},{transform:`translateY(${baja}px)`}],1050,1420,'cubic-bezier(.35,.1,.2,1)');
- anima(copia,[{transform:t0(g.x,g.y,g.s)},{transform:t0(g.x,g.y-g.sube,g.s)}],1050,1500,'cubic-bezier(.35,.1,.2,1)');
+ anima(copia,[{transform:t0(g.x,g.y,g.s)},{transform:t0(g.x,g.y-g.sube,g.s)}],1050,1500,'cubic-bezier(.35,.1,.2,1)').onfinish=()=>{bolsa.style.overflow='visible'};
  // 4. el sobre cae y la tarjeta queda en la portada
- setTimeout(()=>bolsa.style.overflow='visible',2560);
  for(const s of ['.base','.frente','.media.b','.solapa'])anima(uno(s),[{translate:'0 0'},{translate:`0 ${innerHeight-caja.top+caja.height*.7}px`}],820,2580,'cubic-bezier(.55,.02,.8,.5)');
  anima(copia,[{transform:t0(g.x,g.y-g.sube,g.s)},{transform:t0(g.fx,g.fy-baja,1)}],950,2700,'cubic-bezier(.4,0,.15,1)');
  S.querySelectorAll('.flor').forEach(f=>anima(f,[{opacity:1},{opacity:0}],600,3000));
  anima(S,[{opacity:1},{opacity:0}],420,3640).onfinish=termina};
 $('otra').onclick=()=>{scrollTo({top:0,behavior:'instant'});vivas.forEach(a=>a.cancel());vivas=[];abierto=false;bolsa.style.overflow='';S.classList.remove('ido');document.body.classList.add('cerrado');bm.hidden=true;toca(false);mide()};
 // el sobre aparece completo, cuando ya cargaron sus dibujos (o a los 4 segundos)
-Promise.race([Promise.all([...S.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>S.classList.add('listo'));
+Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),document.fonts.load('30px "Pinyon Script"','P'),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>S.classList.add('listo'));
 mide();addEventListener('resize',()=>abierto||mide());document.fonts?.ready.then(()=>abierto||mide());
 
 // ---------- Conteo regresivo ----------
