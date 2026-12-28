@@ -38,6 +38,8 @@ window.BODA = {
 
   // Para cambiar una foto: sube otra a la carpeta "fotos" con el MISMO nombre.
   // El segundo dato es qué parte se ve si hay que recortar (horizontal y vertical).
+  // Tono de las fotos: "" = color original; "grayscale(1)" = blanco y negro total.
+  filtroFotos: "grayscale(.72) sepia(.2) brightness(1.04)",
   fotos: {
     portada: ["fotos/1-portada.jpg", "50% 30%"],
     galeria: [

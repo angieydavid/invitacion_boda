@@ -146,7 +146,7 @@ footer{text-align:center;padding:0 22px 52px;display:grid;gap:8px;justify-items:
 </form></section>
 </main>
 <footer><div id="contacto"></div><button id="otra">Volver a cerrar el sobre</button></footer>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('i')||'';
@@ -160,7 +160,7 @@ $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams
 if(B.confirmarAntes){$('plazo').textContent='Por favor confirma antes del '+B.confirmarAntes+'.';$('plazo').hidden=false}
 for(const [h,t] of B.programa){const li=el('li');li.append(el('span',h),el('b',t));$('programa').append(li)}
 for(const [t,v] of B.detalles){const d=el('div');d.append(el('h3',t),el('p',v));if(t==='Vestimenta'&&B.colores.length){const c=el('div','',{className:'tonos'});c.setAttribute('aria-hidden','true');for(const x of B.colores){const i=el('i');i.style.background=x;c.append(i)}d.append(c)}$('detalles').append(d)}
-const foto=(img,[src,pos])=>{img.src=src;img.style.objectPosition=pos;img.onerror=()=>img.remove();return img};
+const foto=(img,[src,pos])=>{img.src=src;img.style.filter=B.filtroFotos;img.style.objectPosition=pos;img.onerror=()=>img.remove();return img};
 foto($('foto'),B.fotos.portada);
 for(const f of B.fotos.galeria)$('galeria').append(foto(el('img','',{alt:'Angie y David',loading:'lazy'}),f));
 if(B.contacto.whatsapp){const c=B.contacto;$('contacto').append(el('p','¿Tienes dudas? Escríbele a '+c.nombre+', '+c.rol.toLowerCase()+'.'));const p=el('div','',{className:'btns'});p.append(el('a','Escribir por WhatsApp',{className:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hola, tengo una pregunta sobre la boda de '+B.novios.join(' y ')+'.')}));$('contacto').append(p)}
