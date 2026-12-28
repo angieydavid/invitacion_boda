@@ -32,7 +32,7 @@ window.BODA = {
   // "foto" y "texto" son opcionales y solo se ven al tocar el dibujo.
   historia: [
     { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg", foto: "",
-      texto: "En la Universidad Nacional, sede Bogotá. Aquí empieza el mapa." },
+      texto: "En la sede Bogotá. Aquí empieza el mapa." },
     { titulo: "Primera salida", lugar: "Torre Colpatria", fecha: "Marzo de 2019", dibujo: "arte/h2.svg", foto: "",
       texto: "Con Bogotá a nuestros pies." },
     { titulo: "Novios", lugar: "", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg", foto: "", texto: "" },
@@ -43,7 +43,7 @@ window.BODA = {
     { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", foto: "fotos/3-playa.jpg",
       texto: "Un viaje, el mar y este atardecer." },
     { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", foto: "fotos/2-anillo.jpg",
-      texto: "En Barranquilla. La respuesta fue sí." },
+      texto: "La respuesta fue sí." },
     { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg", foto: "",
       texto: "La X marca el lugar: el Salón Garden de la Hacienda La Victoria. Aquí queremos verte." },
   ],
