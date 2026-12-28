@@ -8,6 +8,7 @@ window.BODA = {
 
   // Canción: sube tu archivo a la carpeta "musica" con el nombre cancion.mp3. Vacío = sin música.
   musica: "musica/cancion.mp3",
+  musicaDesde: 1.1,  // segundo en el que empieza a sonar
 
   ceremonia: "2027-06-13T12:00:00-05:00",   // hora a la que llega a cero el conteo
   fin: "2027-06-13T17:00:00-05:00",         // solo para el calendario

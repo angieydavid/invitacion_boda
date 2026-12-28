@@ -10,7 +10,7 @@ Página: https://davidalejoagudelo.github.io/boda-angie-david/
 | Dibujos, texturas y sobre | carpeta `arte` |
 | Diseño | `index.html` |
 
-**Para cambiar un texto:** abre `config.js`, toca el lápiz, edita solo lo que está entre comillas y presiona *Commit changes*. La página se actualiza en uno o dos minutos. Si no ves el cambio, sube el número de `config.js?v=4` en `index.html`.
+**Para cambiar un texto:** abre `config.js`, toca el lápiz, edita solo lo que está entre comillas y presiona *Commit changes*. La página se actualiza en uno o dos minutos. Si no ves el cambio, sube el número de `config.js?v=5` en `index.html`.
 
 **Confirmaciones:** llegan a la hoja de cálculo por medio de Apps Script. Cada enlace `?i=código` es de un solo invitado y la última respuesta reemplaza la anterior.
 

@@ -309,7 +309,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -390,8 +390,10 @@ const marcas=[...todos('#marcas a')],zona=new IntersectionObserver(l=>l.forEach(
 marcas.forEach(a=>zona.observe($(a.hash.slice(1))));
 
 // ---------- Música ----------
-const bm=$('musica'),audio=B.musica?new Audio():null;let suena=false;
-const toca=on=>{if(!audio)return;suena=on;bm.setAttribute('aria-pressed',on);if(on){if(!audio.src)audio.src=B.musica;audio.loop=true;audio.volume=.6;audio.play().catch(()=>{suena=false;bm.setAttribute('aria-pressed',false)})}else audio.pause()};
+const bm=$('musica'),audio=B.musica?new Audio():null;let suena=false,tema=B.musica;
+// Windows esconde la extensión y el archivo puede quedar como cancion.mp3.mp3: sirve con los dos nombres
+if(audio)(async()=>{for(const u of [B.musica,B.musica+'.mp3'])try{if((await fetch(u,{method:'HEAD',cache:'no-store'})).ok)return tema=u}catch{}})();
+const toca=on=>{if(!audio)return;suena=on;bm.setAttribute('aria-pressed',on);if(on){if(!audio.src){audio.src=tema;audio.onloadedmetadata=()=>{audio.currentTime=B.musicaDesde||0}}audio.loop=true;audio.volume=.6;audio.play().catch(()=>{suena=false;bm.setAttribute('aria-pressed',false)})}else audio.pause()};
 if(audio){audio.preload='none';audio.onerror=()=>{bm.hidden=true};bm.onclick=()=>toca(!suena);document.addEventListener('visibilitychange',()=>{if(!suena)return;document.hidden?audio.pause():audio.play().catch(()=>{})})}
 
 // ---------- Abrir el sobre ----------
