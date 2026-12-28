@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Boda Angie y David</title>
+<meta name="claude:search" content="Invitación de boda digital. Llega como un sobre rosado con sello de cera que se toca para abrir; adentro están la fecha, el lugar, la cuenta regresiva y el formulario para confirmar asistencia. Sobre verde con ramas de eucalipto. Wedding invitation, RSVP.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gilda+Display&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--v:#1f4033;--v2:#2c5645;--rosa:#f4d2cb;--rosa2:#eabfb6;--rosa3:#dda99f;--vino:#7c1f38;--tinta:#1c2b24}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--v);color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body.cerrado{overflow:hidden;height:100svh}
+h1,h2,p{margin:0;text-wrap:balance}
+h1{font:400 clamp(52px,15vw,84px)/1 "Pinyon Script",cursive;color:var(--vino)}
+h2{font:400 clamp(30px,7vw,42px)/1.1 "Gilda Display",Georgia,serif}
+.rama{position:absolute;pointer-events:none}
+/* sobre */
+#sobre{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 42%,var(--v2),var(--v) 70%);display:grid;place-content:center;justify-items:center;gap:30px;overflow:hidden;transition:opacity .8s,visibility .8s}
+#sobre.ido{opacity:0;visibility:hidden}
+#para{color:#fff;font:400 22px/1.3 "Gilda Display",Georgia,serif;text-align:center;padding:0 20px;z-index:2}
+#abrir{all:unset;cursor:pointer;position:relative;width:min(84vw,430px);aspect-ratio:1.42;perspective:1100px;z-index:2;margin-top:6vh;-webkit-tap-highlight-color:transparent}
+#abrir:focus-visible{outline:3px solid #fff;outline-offset:14px}
+#abrir>*{position:absolute}
+#abrir svg{display:block;width:100%;height:100%}
+.fondo{inset:0;background:var(--rosa3);border-radius:6px;box-shadow:0 26px 40px #0b1d1666}
+.carta{left:5%;right:5%;top:5%;height:90%;background:#fff;border-radius:3px;display:grid;place-content:center;justify-items:center;text-align:center;transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .85s;z-index:2}
+.carta b{font:400 clamp(34px,10vw,52px)/1 "Pinyon Script",cursive;color:var(--vino)}
+.carta span{font:400 15px "Gilda Display",serif;margin-top:10px}
+.frente{inset:0;z-index:3}
+.solapa{left:0;right:0;top:0;height:62%;transform-origin:top;transform-style:preserve-3d;transition:transform .9s ease-in-out .15s,z-index 0s .6s;z-index:4}
+.solapa svg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.solapa svg+svg{transform:rotateX(180deg)}
+.sello{left:50%;top:60%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;transition:opacity .3s,transform .3s}
+.abierto .solapa{transform:rotateX(180deg);z-index:1}
+.abierto .carta{transform:translateY(-49%)}
+.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+#toca{color:#fff;z-index:2;transition:opacity .3s}
+#para{transition:opacity .3s}#sobre:has(.abierto) :is(#para,#toca){opacity:0}
+@media(prefers-reduced-motion:no-preference){.sello{animation:lat 2.4s infinite ease-in-out}@keyframes lat{50%{transform:translate(-50%,-50%) scale(1.07)}}.abierto .sello{animation:none}}
+/* invitación */
+section{position:relative;padding:clamp(56px,10vw,96px) max(20px,5vw)}
+.portada{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--v)}
+.tarjeta{position:relative;z-index:1;background:#fff;width:min(100%,560px);padding:clamp(44px,10vw,72px) clamp(22px,7vw,60px);text-align:center;border-radius:4px;box-shadow:0 24px 50px #0b1d1666;display:grid;gap:22px}
+.tarjeta .y{display:block;font-size:.55em;line-height:1.1}
+.tarjeta .dia{font:400 23px/1.3 "Gilda Display",serif}
+.cuenta{background:var(--rosa);text-align:center;padding-block:44px}
+#reloj{display:flex;justify-content:center;gap:clamp(18px,7vw,64px);margin-top:16px}
+#reloj b{display:block;font:400 clamp(38px,11vw,64px)/1 "Gilda Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.lugar{background:#fff;padding-bottom:0;text-align:center}
+.horas{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:680px;margin:32px auto}
+.horas div{border-top:2px solid var(--vino);padding-top:14px}
+.horas b{display:block;font:400 clamp(20px,5vw,26px)/1.25 "Gilda Display",serif}
+.lugar .sitio{font:400 26px/1.3 "Gilda Display",serif}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 36px}
+.btn{font:600 16px Figtree,sans-serif;min-height:48px;padding:12px 24px;border-radius:99px;border:2px solid var(--vino);color:var(--vino);background:#fff;text-decoration:none;cursor:pointer}
+.btn.lleno{background:var(--vino);color:#fff}
+.btn:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+.paisaje{display:block;width:calc(100% + 2*max(20px,5vw));margin-inline:calc(-1*max(20px,5vw));height:clamp(170px,32vw,340px)}
+.extra{background:var(--rosa);text-align:center;display:grid;gap:34px}
+.extra p{max-width:560px;margin:8px auto 0}
+.rsvp{background:var(--v)}
+.rsvp .tarjeta{margin:auto;text-align:left;gap:20px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset label{display:grid;place-items:center;text-align:center;min-height:56px;border:2px solid var(--rosa3);border-radius:10px;cursor:pointer;padding:8px;font-weight:600}
+fieldset input{position:absolute;opacity:0}
+fieldset label:has(:checked){background:var(--vino);border-color:var(--vino);color:#fff}
+fieldset label:has(:focus-visible){outline:3px solid var(--vino);outline-offset:3px}
+.campo{display:grid;gap:6px;font-weight:600}
+.campo input,.campo select,.campo textarea{font:16px Figtree,sans-serif;color:var(--tinta);background:#fff;padding:12px;border:1px solid #8d9b94;border-radius:8px;width:100%;min-height:48px}
+#si{display:grid;gap:20px}[hidden]{display:none!important}
+#aviso{font-weight:600;color:var(--vino)}
+footer{background:var(--v);color:#fff;text-align:center;padding:0 20px 48px}
+footer button{all:unset;cursor:pointer;text-decoration:underline;padding:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body class="cerrado">
+<div id="sobre">
+  <p id="para"></p>
+  <button id="abrir" aria-label="Abrir la invitación">
+    <span class="fondo"></span>
+    <span class="carta"><b data-t="nombres"></b><span data-t="fechaTexto"></span></span>
+    <span class="frente"><svg viewBox="0 0 142 100" preserveAspectRatio="none"><path d="M0 3 L74 58 L0 100Z" fill="#efc8bf"/><path d="M142 3 L68 58 L142 100Z" fill="#eabfb6"/><path d="M0 98 L64 50 Q71 45 78 50 L142 98 Q142 100 139 100 H3 Q0 100 0 98Z" fill="#dda99f"/><path d="M0 100 L64 53 Q71 48 78 53 L142 100Z" fill="#f4d2cb"/></svg></span>
+    <span class="solapa"><svg viewBox="0 0 142 62" preserveAspectRatio="none"><path d="M0 3 Q0 0 3 0 H139 Q142 0 142 3 L78 59 Q71 64 64 59Z" fill="#d39c92"/><path d="M0 2 Q0 0 3 0 H139 Q142 0 142 2 L78 56.500 Q71 61 64 56.500Z" fill="#f7dcd6"/></svg><svg viewBox="0 0 142 62" preserveAspectRatio="none"><path d="M0 62 H142 L78 4 Q71 -2 64 4Z" fill="#eabfb6"/><path d="M9 62 H133 L77 11 Q71 6 65 11Z" fill="#2c5645"/><g id="forro" fill="#7fa28d"></g></svg></span>
+    <span class="sello"><svg viewBox="0 0 100 100"><path d="M50 3c10 0 13 6 22 9s16 6 19 16 0 14 3 23-1 17-9 24-9 14-20 17-16 0-25 2-17-4-23-12S6 68 5 57s4-14 6-23S18 17 27 12 40 3 50 3Z" fill="#5e1428"/><path d="M50 3c10 0 13 6 22 9s16 6 19 14-1 14 1 22-3 16-10 22-9 13-19 16-15 0-24 1-16-4-21-11-10-12-11-22 4-14 6-22S19 17 27 12 40 3 50 3Z" fill="#8f2743"/><circle cx="49" cy="46" r="31" fill="#7c1f38"/><path d="M20 40a31 31 0 0 1 46-20" fill="none" stroke="#b8506c" stroke-width="2.500" stroke-linecap="round"/><text x="49" y="55" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="25" fill="#f4d2cb" data-t="iniciales"></text></svg></span>
+  </button>
+  <p id="toca">Toca el sello para abrir</p>
+</div>
+
+<main>
+<section class="portada"><div class="tarjeta">
+  <p data-t="frase"></p>
+  <h1><span id="n1"></span><span class="y">&amp;</span><span id="n2"></span></h1>
+  <p data-t="texto"></p>
+  <p class="dia" data-t="fechaTexto"></p>
+  <p id="cupos" hidden></p>
+  <a class="btn lleno" href="#confirmar">Confirmar asistencia</a>
+</div></section>
+<section class="cuenta"><h2 id="falta">Faltan</h2><div id="reloj"></div></section>
+<section class="lugar">
+  <h2>Cuándo y dónde</h2>
+  <div class="horas"><div>Llegada<b data-t="llegadaTexto"></b></div><div>Ceremonia<b data-t="ceremoniaTexto"></b></div></div>
+  <p class="sitio"><span data-t="lugar"></span>, <span data-t="salon"></span></p><p data-t="ciudad"></p>
+  <div class="btns"><a class="btn lleno" id="mapa" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" id="cal" target="_blank" rel="noopener">Agregar al calendario</a></div>
+  <svg class="paisaje" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f4d2cb"/></linearGradient></defs><path d="M0 0H1200V340H0Z" fill="url(#cielo)"/><circle cx="800" cy="120" r="46" fill="#fff"/><path d="M0 190Q160 90 330 160T660 130T960 150T1200 110V340H0Z" fill="#a9c2b2"/><path d="M0 235Q220 150 460 215T900 190T1200 205V340H0Z" fill="#6f957f"/><g><path d="M520 185h170v55H520z" fill="#fff"/><path d="M640 185h50v55h-50z" fill="#ecdcd8"/><path d="M505 188l28-32h144l28 32z" fill="#a8455c"/><path d="M640 156h37l28 32h-55z" fill="#7c1f38"/><path d="M540 205h18v35h-18zM580 205h18v35h-18zM616 205h14v18h-14z" fill="#1f4033"/></g><g fill="#2c5645"><path d="M440 240c-22-40-14-95 6-120 20 25 28 80 6 120zM745 238c-18-34-12-80 5-102 17 22 23 68 5 102zM480 242c-14-28-9-64 4-80 13 16 18 52 4 80z"/></g><path d="M0 275Q300 215 620 245T1200 240V340H0Z" fill="#2c5645"/><path d="M0 310Q380 262 760 296T1200 288V340H0Z" fill="#1f4033"/></svg>
+</section>
+<section class="extra" id="extra" hidden></section>
+<section class="rsvp" id="confirmar"><form class="tarjeta" id="form">
+  <h2 id="titulo">¿Nos acompañas?</h2>
+  <p id="plazo" hidden></p>
+  <div id="cuerpo" style="display:grid;gap:20px">
+  <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="va-si" value="si" required>Sí, ahí estaré</label><label><input type="radio" name="va" id="va-no" value="no">No podré ir</label></fieldset>
+  <div id="si" hidden>
+    <label class="campo">¿Cuántas personas asisten?<select id="asisten"></select></label>
+    <label class="campo">Nombres de quienes asisten<textarea id="nombres" rows="2" maxlength="300"></textarea></label>
+    <label class="campo">Alergias o restricciones de comida<input id="alimentacion" maxlength="300" placeholder="Opcional"></label>
+  </div>
+  <label class="campo">Un mensaje para los novios<textarea id="mensaje" rows="3" maxlength="600" placeholder="Opcional"></textarea></label>
+  <button class="btn lleno" id="enviar">Enviar confirmación</button></div>
+  <p id="aviso" role="status"></p>
+</form></section>
+</main>
+<footer><button id="otra">Volver a cerrar el sobre</button></footer>
+<script src="config.js"></script>
+<script>
+{
+const B=window.BODA,$=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('i')||'';
+const textos={...B,nombres:B.novios.join(' & ')};
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=textos[e.dataset.t]);
+$('n1').textContent=B.novios[0];$('n2').textContent=B.novios[1];
+$('mapa').href=B.mapa;
+const utc=s=>new Date(s).toISOString().replace(/[-:]|\.\d+/g,'');
+$('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Boda de '+B.novios.join(' y '),dates:utc(B.ceremonia)+'/'+utc(B.fin),details:'Llegada: '+B.llegadaTexto,location:B.lugar+', '+B.ciudad});
+if(B.confirmarAntes){$('plazo').textContent='Por favor confirma antes del '+B.confirmarAntes+'.';$('plazo').hidden=false}
+for(const [t,v] of [['Código de vestimenta',B.vestimenta],['Regalos',B.regalos]])if(v){const d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=t;p.textContent=v;d.append(h,p);$('extra').append(d);$('extra').hidden=false}
+
+// Ramas de eucalipto
+const rama=(n,cols)=>{let s='<path d="M10 300Q60 150 200 20" fill="none" stroke="#8fae9b" stroke-width="3"/>';
+ for(let k=0;k<n;k++){const t=(k+.6)/n,x=(1-t)**2*10+2*t*(1-t)*60+t*t*200,y=(1-t)**2*300+2*t*(1-t)*150+t*t*20,r=30-17*t;
+  for(const l of[-1,1]){const a=(l<0?-150:15)+t*20+(k%3)*9;s+=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${r*.4} ${-r} ${r*1.700} ${-r*.8} ${r*1.900} 0C${r*1.700} ${r*.8} ${r*.4} ${r} 0 0Z" fill="${cols[(k+(l>0))%cols.length]}"/><path d="M0 0H${r*1.900}C${r*1.700} ${r*.8} ${r*.4} ${r} 0 0Z" fill="#12291f" opacity=".16"/></g>`}}
+ return s};
+const poner=(en,css,g)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','-40 -20 290 340');s.setAttribute('class','rama');s.setAttribute('aria-hidden','true');s.style.cssText=css+';width:clamp(190px,38vw,420px);overflow:visible';s.innerHTML=rama(9,g);en.prepend(s)};
+const verdes=['#7fa28d','#a9c2b2','#5d8570'];
+for(const en of[$('sobre'),document.querySelector('.portada')]){poner(en,'left:-50px;bottom:-40px',verdes);poner(en,'right:-50px;top:-40px;transform:rotate(180deg)',verdes)}
+$('forro').innerHTML=[[38,52],[54,40],[71,24],[71,50],[88,40],[104,52]].map(([x,y])=>`<path d="M${x} ${y+6}q-7-6 0-13q7 7 0 13Z"/>`).join('');
+
+// Abrir y cerrar
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('abrir').onclick=()=>{if($('abrir').classList.contains('abierto'))return;$('abrir').classList.add('abierto');setTimeout(()=>{$('sobre').classList.add('ido');document.body.classList.remove('cerrado')},quieto?0:2300)};
+$('otra').onclick=()=>{scrollTo(0,0);$('abrir').classList.remove('abierto');$('sobre').classList.remove('ido');document.body.classList.add('cerrado')};
+
+// Cuenta regresiva
+const tic=()=>{const m=Math.floor((new Date(B.ceremonia)-Date.now())/6e4);if(m<=0){$('falta').textContent='¡Llegó el día!';$('reloj').textContent='';return}
+ $('reloj').innerHTML=[[Math.floor(m/1440),'días'],[Math.floor(m/60)%24,'horas'],[m%60,'minutos']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')};
+tic();setInterval(tic,2e4);
+
+// Invitado y confirmación
+const muestra=!B.api;let cupos=0;
+const invitado=d=>{cupos=d.cupos;$('para').textContent='Para '+d.nombre;$('cupos').textContent=cupos>1?`Hemos reservado ${cupos} lugares para ustedes.`:'Hemos reservado 1 lugar para ti.';$('cupos').hidden=false;
+ $('asisten').replaceChildren(...Array.from({length:cupos},(_,k)=>new Option(k+1,k+1)));$('asisten').value=d.asisten||cupos;
+ if(d.nombres)$('nombres').value=d.nombres;
+ if(d.respuesta){$(d.respuesta==='No'?'va-no':'va-si').checked=true;$('aviso').textContent='Ya tenemos tu respuesta. Si algo cambió, puedes enviarla de nuevo.';ver()}};
+const ver=()=>$('si').hidden=!$('va-si').checked;
+$('form').addEventListener('change',ver);
+const bloquear=t=>{$('cuerpo').hidden=true;$('aviso').textContent=t};
+if(muestra){invitado({nombre:'la familia Ejemplo',cupos:2});$('aviso').textContent='Muestra: el formulario todavía no guarda respuestas.'}
+else if(!q)bloquear('Abre la invitación desde el enlace personal que te enviamos para poder confirmar.');
+else{$('enviar').disabled=true;fetch(B.api+'?i='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.ok)return bloquear('No reconocemos este enlace. Escríbenos y te enviamos el correcto.');invitado(d);$('enviar').disabled=false}).catch(()=>bloquear('No pudimos cargar tu invitación. Revisa tu conexión y vuelve a abrir el enlace.'))}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const va=$('va-si').checked;$('enviar').disabled=true;$('aviso').textContent='Enviando…';
+ try{if(!muestra){const r=await fetch(B.api,{method:'POST',body:JSON.stringify({i:q,va,asisten:$('asisten').value,nombres:$('nombres').value,alimentacion:$('alimentacion').value,mensaje:$('mensaje').value})});if(!(await r.json()).ok)throw 0}
+  $('titulo').textContent=va?'¡Qué alegría, nos vemos!':'Te vamos a extrañar';$('aviso').textContent=(va?'Guardamos tu confirmación.':'Gracias por avisarnos.')+(muestra?' (Muestra: no se guardó nada.)':'')}
+ catch{$('aviso').textContent='No se pudo enviar. Inténtalo otra vez en un momento.'}
+ $('enviar').disabled=false});
+}
+</script></body></html>
