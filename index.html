@@ -10,10 +10,10 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="arte/sello.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;600&family=Homemade+Apple&family=Pinyon+Script&family=Sue+Ellen+Francisco&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;600;700&family=Homemade+Apple&family=Pinyon+Script&family=Playball&family=Sue+Ellen+Francisco&display=swap">
 <style>
 :root{color-scheme:light;--marfil:#ebdfc9;--papel:#fffdf8;--oliva:#59633f;--oliva2:#434b2f;--salvia:#a9b494;--azul:#5b7280;--terra:#b06f55;--terra2:#8a4b34;--tinta:#33382a;--pluma:#26261f;--beige:#e7d4b3;
- --serif:"Cormorant Garamond",Georgia,serif;--letra:"Pinyon Script","Cormorant Garamond",cursive;--mano:"Homemade Apple",cursive;--caps:"Sue Ellen Francisco","Cormorant Garamond",sans-serif;--lino:url(arte/lino.webp) 0 0/360px;--hoja:url(arte/papel.webp) 0 0/420px;
+ --serif:"Cormorant Garamond",Georgia,serif;--letra:"Pinyon Script","Cormorant Garamond",cursive;--nombres:"Playball","Cormorant Garamond",cursive;--mano:"Homemade Apple",cursive;--caps:"Sue Ellen Francisco","Cormorant Garamond",sans-serif;--lino:url(arte/lino.webp) 0 0/360px;--hoja:url(arte/papel.webp) 0 0/420px;
  --sombra:0 1px 2px rgba(72,58,34,.3),0 12px 26px rgba(72,58,34,.24)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Tarjeta con relieve (portada y dentro del sobre) ---------- */
 .tarjeta{--a:min(86vw,410px);position:relative;width:var(--a);aspect-ratio:960/1300;font-size:calc(var(--a)/24);background:url(arte/tarjeta_beige.webp) center/100% 100%;filter:drop-shadow(0 .12em .1em rgba(72,58,34,.3)) drop-shadow(0 .6em .8em rgba(72,58,34,.38));display:grid;align-content:center;justify-items:center;text-align:center;color:#454e2b;padding:0 15% 3%}
-.tarjeta .casa{font:600 1em/1.2 Figtree,sans-serif;letter-spacing:.16em}
+.tarjeta .casa{font:700 1.52em/1.2 Figtree,sans-serif;letter-spacing:.045em;color:var(--terra2)}
 .tarjeta :is(h1,.nombres){font:500 5.3em/.86 var(--serif);margin:.16em 0 .1em}
 .tarjeta :is(h1,.nombres) i{display:block;font:400 .56em/.9 var(--letra);color:var(--terra2)}
 .tarjeta .dia{font:600 1.55em/1.12 var(--serif);white-space:pre-line}
@@ -40,16 +40,20 @@ button{font:inherit;color:inherit}
 .tarjeta .lacre{position:absolute;width:23%;left:38.5%;bottom:-4.5%;filter:drop-shadow(0 .25em .25em rgba(51,40,30,.45))}
 
 /* ---------- Sobre ---------- */
-#sobre{position:fixed;inset:0;z-index:50;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:26px}
+#sobre{position:fixed;inset:0;z-index:50;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:clamp(14px,2.9svh,26px)}
 #sobre::before{content:"";position:absolute;inset:0;background:var(--marfil) var(--lino);background-blend-mode:multiply}
 #sobre.ido{visibility:hidden}
 #sobre>*{z-index:1}
-#sobre>.flor{z-index:0;height:calc(50vh - 178px);height:calc(50svh - 178px);width:auto;max-width:none}
+#sobre>.flor{z-index:0;height:calc(50vh - 206px);height:calc(50svh - 206px);width:auto;max-width:none}
 @media(min-width:900px){#sobre>.flor{height:62vh}}
 #sobre>.alta{right:-6px;top:-16px;transform:rotate(196deg)}
 #sobre>.baja{left:-12px;bottom:-26px;transform:rotate(4deg)}
-#para{font:400 clamp(38px,10.5vw,52px)/1.1 var(--letra);color:var(--oliva2);text-align:center;padding:0 20px;min-height:1.1em}
-#para.largo{font-size:clamp(30px,8.2vw,42px)}
+#para{font:400 clamp(34px,9.4vw,48px)/1.16 var(--nombres);color:var(--oliva2);text-align:center;padding:0 20px;min-height:1.1em}
+#para.largo{font-size:clamp(28px,7.8vw,40px)}
+#antes{display:flex;align-items:center;gap:14px;width:min(88vw,452px);padding:12px 18px 13px 16px;text-align:left;font:600 clamp(16.5px,4.5vw,19px)/1.27 var(--serif);color:var(--oliva2);text-wrap:pretty}
+#antes svg{flex:none;width:36px;color:var(--terra2)}
+@media(min-width:700px){#antes{margin-top:8px}}
+@media(max-height:500px) and (min-aspect-ratio:4/3){#sobre{grid-template-columns:auto minmax(0,350px);column-gap:36px}#sobre>#abrir{grid-area:1/1/4;width:min(47vw,92svh);align-self:center}#para,#antes,#toca{grid-column:2}#sobre>#para{align-self:end;font-size:30px}#sobre>#antes{width:auto;margin:0}#toca{align-self:start}}
 #toca{font:600 16px Figtree,sans-serif;color:var(--oliva2)}
 #abrir{all:unset;cursor:pointer;position:relative;width:88vw;width:min(88vw,500px,74svh);aspect-ratio:1100/775;rotate:-2deg;perspective:1500px;-webkit-tap-highlight-color:transparent}
 #sobre:not(.listo)>*{opacity:0}
@@ -108,8 +112,11 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 .laurel img{height:clamp(104px,28vw,140px);width:auto;transform:rotate(74deg);margin:-24px 16px}
 .laurel img+img{transform:scaleX(-1) rotate(74deg)}
 .versiculo p{font:italic 600 clamp(31px,8.4vw,50px)/1.2 var(--serif);color:var(--oliva2);max-width:17em}
-.versiculo small{display:flex;align-items:center;gap:16px;font:600 clamp(18px,4.8vw,22px) Figtree,sans-serif;color:var(--terra2);margin-top:22px}
-.versiculo small::before,.versiculo small::after{content:"";width:clamp(38px,12vw,80px);height:1.5px;background:currentColor;opacity:.55}
+.cita{display:grid;justify-items:center;width:100%}
+.cita p{font:italic 600 clamp(24px,6.4vw,29px)/1.24 var(--serif);color:var(--oliva2)}
+.cita small{margin-top:12px!important;font-size:17px!important;gap:12px!important;white-space:nowrap}
+:is(.versiculo,.cita) small{display:flex;align-items:center;gap:16px;font:600 clamp(18px,4.8vw,22px) Figtree,sans-serif;color:var(--terra2);margin-top:22px}
+:is(.versiculo,.cita) small::before,:is(.versiculo,.cita) small::after{content:"";width:clamp(38px,12vw,80px);height:1.5px;background:currentColor;opacity:.55}
 .cuenta{background:var(--azul) var(--lino);background-blend-mode:multiply;color:#fffdf8;padding-block:48px 52px}
 .cuenta h2{color:#fffdf8;font-size:clamp(46px,12.8vw,74px)}
 #reloj{font-size:clamp(14.5px,4.55vw,21px);display:grid;grid-template-columns:repeat(4,1fr);max-width:680px;margin:20px auto 0}
@@ -234,6 +241,10 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .faq dt:first-child{margin-top:0}
 .faq dd{margin:4px 0 0;font:500 24px/1.32 var(--serif);text-wrap:balance}
 .hoja .foto{cursor:default;width:min(94%,350px);margin:12px 0 10px;transform:rotate(-1.5deg)}
+.cara{display:inline-block;width:2.05em;margin:0 0 0 .42em;vertical-align:-.7em}
+.dos{display:grid;width:100%;max-width:440px;padding:0 4px}
+.hoja .dos .foto{width:78%}
+.hoja .dos .foto+.foto{justify-self:end;margin-top:-26px;transform:rotate(2.2deg)}
 .hoja>.escena{width:min(100%,400px)}
 .fecha{font:600 18px Figtree,sans-serif;color:var(--terra2)}
 .fecha.grande{font-size:21px;line-height:1.4;white-space:pre-line}
@@ -255,6 +266,9 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 .campo{display:grid;gap:6px;text-align:left;font-weight:600}
 .campo input,.campo textarea,.campo select{font:400 17px Figtree,sans-serif;color:inherit;width:100%;padding:12px;border:1.5px solid var(--salvia);border-radius:3px;background:#fffefa}
 .pie{padding-bottom:110px;display:grid;gap:18px;justify-items:center;font-size:clamp(20px,5.4vw,23px);line-height:1.45}
+.resumen{display:grid;justify-items:center;gap:20px;padding-top:6px;scroll-margin-top:76px}
+.resumen p{max-width:25em}
+.resumen img{width:min(76vw,320px);aspect-ratio:1/2;margin:6px 0;border:9px solid var(--papel);background:var(--papel);box-shadow:var(--sombra)}
 .pie p{max-width:24em}.pie .btn{font-size:19px;min-height:56px;padding:14px 28px}
 .pie small{font-size:13.5px;color:#5d6350}
 #otra{background:none;border:0;padding:12px;font-size:19px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
@@ -275,6 +289,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
     <img class="media b" src="arte/sello_b.webp" alt=""><img class="entero" src="arte/sello.webp" alt="">
     <i class="miga"></i><i class="miga"></i><i class="miga"></i><i class="miga"></i><i class="miga"></i><i class="miga"></i>
   </button>
+  <p id="antes" class="papel"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5h5.5L17 6v20l-7.5-6.5H4z"/><path d="M21.5 11.5a6.5 6.5 0 0 1 0 9M25.3 7.7a12 12 0 0 1 0 16.6"/></svg><span data-t="antes"></span></p>
   <p id="toca">Toca el sello para abrir</p>
 </div>
 
@@ -287,7 +302,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 <section class="portada" id="portada">
   <div class="lado">
     <div class="tarjeta" id="tarjeta">
-      <p class="casa">Nos casamos</p>
+      <p class="casa">¡Nos casamos!</p>
       <h1><span data-t="n1"></span><i>y</i><span data-t="n2"></span></h1>
       <p class="dia" data-t="fechaTarjeta"></p>
       <p class="donde" data-t="ciudad"></p>
@@ -298,7 +313,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
   <button class="foto" id="portadaFoto"></button>
   <div class="saludo sube">
     <p data-t="texto"></p>
-    <a class="btn lleno" href="#confirmar">Confirmar asistencia</a>
+    <a class="btn lleno" id="paso" href="#confirmar">Confirmar asistencia</a>
   </div>
 </section>
 
@@ -332,13 +347,15 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
   <div class="papel sube"><ol id="programa"></ol><img class="flor" src="arte/olivo.webp" loading="lazy" alt="" style="right:-26px;top:-62px;width:104px;transform:rotate(38deg)"></div>
 </section>
 
+<section class="versiculo"><div class="laurel"><img src="arte/olivo.webp" loading="lazy" alt=""><img src="arte/olivo.webp" loading="lazy" alt=""></div><p class="sube" data-t="frase2"></p><small data-t="frase2Cita"></small></section>
+
 <section class="fotos" aria-label="Fotos"><div id="collage"><img class="hoja-rota" src="arte/hoja_beige.webp" loading="lazy" alt=""></div></section>
 
 <section id="detalles"><h2>Para tener en cuenta</h2>
   <div class="codigo papel"><img class="lacre" src="arte/sello.webp" loading="lazy" alt="">
     <h3>Código de vestuario</h3><p class="formal" id="formal"></p>
     <div class="lineal" id="lineal" aria-hidden="true"></div>
-    <div class="pareja"><p><b>Ellas</b>Vestido, enterizo o pantalón formal</p><p><b>Ellos</b>Traje, o saco con pantalón de vestir</p></div>
+    <div class="pareja"><p><b>Ellas</b>Vestido largo, midi formal o enterizo</p><p><b>Ellos</b>Traje, o saco con pantalón de vestir</p></div>
     <button type="button" class="btn lleno" id="verVestuario">Ver ejemplos y paleta de colores</button></div>
   <div id="fichas"></div></section>
 
@@ -356,12 +373,14 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
   <button class="btn lleno" id="enviar">Enviar confirmación</button></div>
   <p id="aviso" role="status"></p>
 </form></section>
+
+<section class="resumen" id="resumen" hidden><h2></h2><p></p><img alt="Resumen de la boda: fecha, horas, lugar, vestuario y contacto"></section>
 </main>
 <section class="pie"><div id="contacto"></div><button id="otra">Ver el sobre otra vez</button></section>
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -410,7 +429,7 @@ const lista=fetch('archivos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()
 const imagenes=async(carpeta,siNo=0)=>{const l=(await lista).filter(a=>a.startsWith('/'+carpeta+'/')&&/\.(jpe?g|png|webp|gif|avif)$/i.test(a)).sort((a,b)=>a.localeCompare(b,'es',{numeric:true})).map(a=>a.slice(1).split('/').map(encodeURIComponent).join('/'));
  return l.length?l:Array.from({length:siNo},(_,k)=>`${carpeta}/${k+1}.webp`)};
 const estampa=src=>{const i=el('img','',{src,alt:'',loading:'lazy'});i.onerror=()=>i.remove();return i};
-const mujeres=imagenes('vestuario/mujeres',6),hombres=imagenes('vestuario/hombres',5),qr=imagenes('regalos').then(l=>l[0]);
+const mujeres=imagenes('vestuario/mujeres',10),hombres=imagenes('vestuario/hombres',7),qr=imagenes('regalos').then(l=>l[0]);
 const carrete=fotos=>{const d=el('div','',{className:'carrete'});fotos.then(l=>d.append(...l.map(estampa)));return d};
 const desliza=()=>el('p','Desliza para ver más ideas',{className:'desliza'}),ve=B.vestuario,re=B.regalos,
  // las llaves con letras siempre llevan @ adelante; si es un celular, una cédula o un correo se deja igual
@@ -422,15 +441,16 @@ $('verVestuario').onclick=()=>abre('Código de vestuario',el('p',ve.resumen,{cla
  el('div','',{className:'grupo'},el('h3','Ellos'),carrete(hombres),desliza(),el('p',ve.hombres),el('p',ve.hombresNota,{className:'aviso'})),
  el('div','',{className:'grupo'},el('h3','Paleta sugerida'),el('p',ve.paletaTexto),...ve.paleta.map(([familia,tonos])=>el('div','',{className:'familia'},el('b',familia),el('div','',{className:'arcos'},...tonos.map(([c,n])=>{const i=el('i');i.style.setProperty('--c',c);return el('div','',{},i,el('span',n))}))))),
  el('p',ve.reservados,{className:'reserva'}),el('p',ve.notas,{style:'font-size:18px'}));
+// en iPhone se guarda en Fotos desde compartir; en los demás queda en las descargas
+const guardar=(texto,nombre,u,archivo)=>el('button',texto,{type:'button',className:'btn lleno',onclick:async e=>{const b=e.currentTarget,f=await archivo;
+ if(apple&&f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+ const a=el('a','',{href:u,download:nombre});b.after(a);a.click();a.remove();b.textContent='Quedó en tus descargas'}});
 const regalos=()=>{const d=el('div','',{className:'grupo'}),texto=el('p',re.texto,{className:'cuento'});
  abre('Regalos',el('img','',{className:'escena',src:'arte/i_regalo.webp',alt:'',style:'max-width:170px'}),texto,d);
  qr.then(u=>{if(!u&&!llave)return;texto.textContent=re.textoQR;
   if(u){const nombre='qr-lluvia-de-sobres.'+u.split('.').pop(),archivo=fetch(u).then(r=>r.blob()).then(b=>new File([b],nombre,{type:b.type})).catch(()=>{});
    d.append(el('img','',{className:'qr',src:u,alt:'Código QR para la lluvia de sobres'}),el('p','Escanéalo con la app de tu banco. Si estás en el celular, guarda la imagen y ábrela desde allí.'),
-    el('button','Guardar el QR',{type:'button',className:'btn lleno',onclick:async e=>{const b=e.currentTarget,f=await archivo;
-     // en iPhone se guarda en Fotos desde compartir; en los demás queda en las descargas
-     if(apple&&f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
-     const a=el('a','',{href:u,download:nombre});d.append(a);a.click();a.remove();b.textContent='Quedó en tus descargas'}}))}
+    guardar('Guardar el QR',nombre,u,archivo))}
   if(llave)d.append(el('p',u?'O envíalo a nuestra llave Bre-B:':'Envíalo a nuestra llave Bre-B:'),el('p',llave,{className:'llave'}),
    el('button','Copiar la llave',{type:'button',className:'btn',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(llave);b.textContent='Llave copiada'}catch{getSelection().selectAllChildren(d.querySelector('.llave'))}}}))})};
 const fichas=[
@@ -448,7 +468,8 @@ const PLANOS=[
  {w:1000,h:2020,f:1.22,t:30,x:[520,1868],p:[[[50,204,370],[70,452,330,-2]],[[590,214,350],[600,442,330,1.5]],[[112,600,190],[60,838,300,-2]],[[540,666,380],[610,958,240,0]],[[528,1084,400],[548,1430,360,0]],[[40,1076,400],[80,1332,320,-1.5]],[[60,1542,400],[90,1808,340,1.5]],[[566,1570,350],[571,1886,340,0]]],c:[["M430 338C439 338 447 338 456 337S473 335 480 331S495 322 501 316S514 305 520 299S531 286 534 278S538 261 534 253S523 240 515 238S498 237 491 242S480 255 479 263S482 280 487 287S498 300 504 306S517 317 524 321S539 330 548 331S564 329 571 325S586 316 594 312"],["M582 430C576 436 570 442 564 449S552 462 546 468S534 480 527 485S512 494 504 497S487 501 478 502S461 503 452 503S435 502 427 497S416 485 416 476S419 459 425 453S439 444 448 444S464 449 469 455S477 470 476 478S470 494 463 500S450 511 442 515S427 524 420 528S404 535 396 538S379 544 371 546S354 547 345 545S328 542 320 540S302 538 294 540S278 546 272 552S259 564 254 571S242 584 236 590"],["M326 664C335 664 343 664 352 665S369 665 378 664S395 661 403 658S419 651 427 647S442 639 449 635S464 625 470 619S481 606 483 598S482 581 477 574S464 562 456 561S439 563 432 568S422 582 421 590S424 607 429 614S442 625 450 629S465 637 473 641S490 647 498 648S515 651 524 649S540 642 546 637S559 625 566 620S579 608 586 603S601 596 609 594S626 590 635 589S652 588 661 589S678 591 686 595S700 604 705 611S714 626 718 633S726 649 731 656"],["M706 696C700 690 694 684 688 678S675 665 668 660S653 652 645 650S628 648 619 649S602 652 595 655S580 663 574 669S563 683 558 690S550 706 547 714S541 730 538 738S535 755 534 764S533 781 533 790S534 807 535 816S538 832 540 840S544 857 547 865S552 882 556 890S564 905 568 913S577 928 581 935S591 949 596 956S607 970 613 977S624 990 630 996S643 1007 649 1013S662 1024 669 1029S683 1040 689 1045S703 1056 710 1061S723 1072 730 1078","M754 696C760 690 766 684 772 678S785 665 792 660S807 652 815 650S832 648 841 649S858 652 865 655S880 663 886 669S897 683 902 690S910 706 913 714S919 730 922 738S925 755 926 764S927 781 927 790S926 807 925 816S922 832 920 840S916 857 913 865S908 882 904 890S896 905 892 913S883 928 879 935S869 949 864 956S853 970 847 977S836 990 830 996S817 1007 811 1013S798 1024 791 1029S777 1040 771 1045S757 1056 750 1061S737 1072 730 1078"],["M524 1392C516 1391 507 1390 501 1385S491 1372 487 1365S480 1349 477 1341S471 1325 469 1317S465 1301 465 1293S469 1277 476 1275S493 1275 500 1280S510 1293 510 1301S505 1317 499 1321S483 1328 476 1325S465 1314 467 1305S471 1289 474 1281S479 1265 481 1257S486 1241 486 1233S485 1216 480 1209S468 1197 461 1192S448 1182 442 1176"],["M52 1342C47 1349 42 1356 37 1363S27 1377 24 1385S20 1401 20 1410S21 1427 23 1436S27 1452 29 1460S35 1477 40 1484S52 1496 61 1495S77 1490 81 1483S86 1467 82 1459S71 1446 63 1445S46 1447 41 1453S34 1469 33 1478S31 1495 31 1504S31 1520 34 1528S41 1544 48 1549S64 1556 72 1558S89 1562 97 1563S114 1567 122 1570"],["M468 1732C477 1731 485 1730 494 1728S509 1723 515 1717S526 1703 530 1695S538 1680 541 1672S547 1655 547 1646S546 1630 541 1624S527 1614 519 1614S502 1619 497 1626S491 1642 494 1650S503 1664 508 1670S521 1682 527 1688S540 1699 546 1706S558 1718 562 1725S567 1741 567 1750S565 1767 562 1776S556 1792 553 1800S545 1815 540 1821S529 1835 524 1842"]]}];
 const L=$('lienzo'),ruta=$('ruta'),mitades=[...$('marca').children];let plano,tramos=[],tabla=[],largo=0,va=0,meta=0,anda=0;
 const paradas=B.historia.map((h,i)=>{const b=el('button','',{type:'button',className:'parada'},el('img','',{src:h.dibujo,alt:''}),el('span','',{},el('b',h.titulo),...[h.lugar,h.fecha].filter(Boolean).map(t=>el('i',t))));
- b.onclick=()=>abre(h.titulo,el('p',[h.lugar,h.fecha].filter(Boolean).join('\n'),{className:'fecha grande'}),el('img','',{className:'escena',src:h.dibujo,alt:''}),h.texto&&el('p',h.texto,{className:'cuento'}),h.detalle&&el('img','',{className:'escena',src:h.detalle,alt:'',style:'max-width:230px'}),h.foto&&el('div','',{className:'foto'},el('img','',{src:h.foto,alt:pareja})),
+ b.onclick=()=>abre(h.titulo,el('p',[h.lugar,h.fecha].filter(Boolean).join('\n'),{className:'fecha grande'}),el('img','',{className:'escena',src:h.dibujo,alt:''}),h.texto&&el('p',h.texto,{className:'cuento'},h.cara&&el('img','',{className:'cara',src:h.cara,alt:''})||''),h.verso&&el('div','',{className:'cita'},el('p',h.verso[0]),el('small',h.verso[1])),
+  h.fotos?.length&&el('div','',{className:h.fotos.length>1?'dos':''},...h.fotos.map(f=>el('div','',{className:'foto'},el('img','',{src:f,alt:pareja})))),
   i===B.historia.length-1&&el('a','Confirmar asistencia',{className:'btn lleno',href:'#confirmar',onclick:e=>{e.preventDefault();cierra();setTimeout(()=>$('confirmar').scrollIntoView(),60)}}));
  L.append(b);return b});
 const traza=()=>{const w=L.clientWidth,P=PLANOS[w>=700?1:0],u=w/P.w;if(plano===P&&L.dataset.w==w)return;plano=P;L.dataset.w=w;
@@ -513,7 +534,7 @@ A.onclick=()=>{if(abierto)return;abierto=true;toca(true);
  if(quieto)return termina();
  const giro=getComputedStyle(A).rotate,caja=mide(),baja=Math.max(0,16-(caja.bottom-caja.height*4+g.y-g.sube)),t0=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`;
  anima(A,[{rotate:giro},{rotate:'0deg'}],900,150);
- ['#para','#toca'].forEach(s=>anima(S.querySelector(s),[{opacity:1},{opacity:0}],300));
+ ['#para','#antes','#toca'].forEach(s=>anima(S.querySelector(s),[{opacity:1},{opacity:0}],300));
  // 1. el sello cede y se parte
  anima(uno('.entero'),[{transform:'scale(1)'},{transform:'scale(.93)'},{transform:'scale(1.01)'}],280);
  anima(uno('.entero'),[{opacity:1},{opacity:0}],1,280);
@@ -537,7 +558,7 @@ A.onclick=()=>{if(abierto)return;abierto=true;toca(true);
  anima(S,[{opacity:1},{opacity:0}],420,3640).onfinish=termina};
 $('otra').onclick=()=>{scrollTo({top:0,behavior:'instant'});vivas.forEach(a=>a.cancel());vivas=[];abierto=false;bolsa.style.overflow='';S.classList.remove('ido');document.body.classList.add('cerrado');bm.hidden=true;toca(false);mide()};
 // el sobre aparece completo, cuando ya cargaron sus dibujos (o a los 4 segundos)
-Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),document.fonts.load('30px "Pinyon Script"','P'),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{S.classList.add('listo');busca.then(ponTema)});
+Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),...['Playball','Pinyon Script'].map(f=>document.fonts.load(`30px "${f}"`,'P')),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{S.classList.add('listo');busca.then(ponTema)});
 mide();addEventListener('resize',()=>abierto||mide());document.fonts?.ready.then(()=>abierto||mide());
 
 // ---------- Conteo regresivo ----------
@@ -553,8 +574,17 @@ const invitado=d=>{cupos=d.cupos;nombre=d.nombre;$('para').textContent='Para '+n
   $('titulo').textContent='¿Nos acompañan?';$('plazo').textContent=$('plazo').textContent.replace('confirma ','confirmen ')}
  $('asisten').replaceChildren(...Array.from({length:cupos},(_,k)=>new Option(k+1,k+1)));$('asisten').value=d.asisten||cupos;
  if(d.nombres)$('nombres').value=d.nombres;
- if(d.respuesta){$(d.respuesta==='No'?'va-no':'va-si').checked=true;$('aviso').textContent='Ya tenemos tu respuesta. Si algo cambió, puedes enviarla de nuevo.';ver()}};
+ if(d.respuesta){$(d.respuesta==='No'?'va-no':'va-si').checked=true;$('aviso').textContent='Ya tenemos tu respuesta. Si algo cambió, puedes enviarla de nuevo.';ver();resumen(d.respuesta==='No'?0:+d.asisten||cupos)}};
 const ver=()=>$('si').hidden=!$('va-si').checked;
+// Imagen resumen: solo para quien confirma que va. Se dibuja cuando el invitado se acerca a ella.
+let turno=0;const resumen=lugares=>{const s=$('resumen'),R=B.resumen,mio=++turno,[h,p,i]=s.children,paso=(t,a)=>Object.assign($('paso'),{textContent:t,href:a}),
+  quita=()=>{s.hidden=true;paso('Confirmar asistencia','#confirmar')};s.querySelector('button')?.remove();if(!R||!lugares)return quita();
+ s.hidden=false;h.textContent=R.titulo;p.textContent=R.texto;i.removeAttribute('src');paso('Ver el resumen del día','#resumen');
+ new IntersectionObserver(async(e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
+  try{const[{default:dibuja},m,h]=await Promise.all([import('./resumen.js?v=10'),mujeres,hombres]),
+    b=await dibuja({B,nombre,lugares,enlace:location.origin+location.pathname+(q&&'?i='+encodeURIComponent(q)),figuras:[m[0],h[1],m[3],h[0]].filter(Boolean)});
+   if(mio!==turno)return;const n='boda-angie-y-david.jpg',f=new File([b],n,{type:b.type}),u=i.src=URL.createObjectURL(f);s.append(guardar('Guardar la imagen',n,u,f))}
+  catch{mio===turno&&quita()}},{rootMargin:'1400px'}).observe(s)};
 $('form').addEventListener('change',ver);
 const bloquear=t=>{$('cuerpo').hidden=true;$('aviso').textContent=t};
 if(muestra){invitado({nombre:'ti',cupos:1});$('paraquien').textContent='Nombre del invitado';$('aviso').textContent='Muestra: el formulario no guarda respuestas.'}
@@ -562,7 +592,7 @@ else if(!q)bloquear('Abre la invitación desde el enlace personal que te enviamo
 else{$('enviar').disabled=true;fetch(B.api+'?i='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.ok)return bloquear('No reconocemos este enlace. Escríbenos y te enviamos el correcto.');invitado(d);$('enviar').disabled=false}).catch(()=>bloquear('No pudimos cargar tu invitación. Revisa tu conexión y vuelve a abrir el enlace.'))}
 $('form').addEventListener('submit',async e=>{e.preventDefault();const va=$('va-si').checked;$('enviar').disabled=true;$('aviso').textContent='Enviando…';
  try{if(!muestra){const r=await fetch(B.api,{method:'POST',body:JSON.stringify({i:q,va,asisten:$('asisten').value,nombres:cupos<2?nombre:$('nombres').value,alimentacion:'',mensaje:$('mensaje').value})});if(!(await r.json()).ok)throw 0}
-  $('titulo').textContent=va?'¡Qué alegría, nos vemos!':'Te vamos a extrañar';$('aviso').textContent=(va?'Guardamos tu confirmación.':'Gracias por avisarnos.')+(muestra?' (Muestra: no se guardó nada.)':'')}
+  $('titulo').textContent=va?'¡Qué alegría, nos vemos!':'Te vamos a extrañar';$('aviso').textContent=(va?'Guardamos tu confirmación.'+(B.resumen?' Aquí abajo quedó una imagen con lo necesario para ese día.':''):'Gracias por avisarnos.')+(muestra?' (Muestra: no se guardó nada.)':'');setTimeout(resumen,0,va?+$('asisten').value||cupos:0)}
  catch{$('aviso').textContent='No se pudo enviar. Inténtalo otra vez en un momento.'}
  $('enviar').disabled=false});
 }

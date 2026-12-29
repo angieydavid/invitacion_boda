@@ -10,5 +10,6 @@ Para cambiar una, sube otra con el **mismo nombre** (*Add file*, *Upload files*)
 | `4-bengalas.jpg` | Tira de tres, segunda | Cualquiera, se ve cuadrada |
 | `5-beso.jpg` | Tira de tres, tercera | Cualquiera, se ve cuadrada |
 | `6-mar.jpg` | La que se asoma detrás de la grande | Vertical |
+| `7-cachete.jpg` | La segunda foto de la parada "La pedida de mano" | Vertical |
 
 Lo ideal es que cada foto pese menos de 300 KB. El tono está en `config.js`, en `filtroFotos`.

@@ -10,9 +10,10 @@ Página: https://davidalejoagudelo.github.io/boda-angie-david/
 | QR de la lluvia de sobres | carpeta `regalos` |
 | Canción | `musica/cancion.mp3` |
 | Dibujos, texturas, sobre, encaje y borde rasgado de las fotos | carpeta `arte` |
+| Imagen resumen para quien confirma | textos en `config.js` (`resumen`), diseño en `resumen.js` |
 | Diseño | `index.html` |
 
-**Para cambiar un texto:** abre `config.js`, toca el lápiz, edita solo lo que está entre comillas y presiona *Commit changes*. La página se actualiza en uno o dos minutos. Si no ves el cambio, sube el número de `config.js?v=9` en `index.html`.
+**Para cambiar un texto:** abre `config.js`, toca el lápiz, edita solo lo que está entre comillas y presiona *Commit changes*. La página se actualiza en uno o dos minutos. Si no ves el cambio, sube el número de `config.js?v=10` en `index.html`.
 
 **Para subir una imagen:** entra a la carpeta y usa *Add file*, *Upload files*. La página encuentra sola lo que haya en `vestuario` y `regalos`.
 

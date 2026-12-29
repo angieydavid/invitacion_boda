@@ -4,6 +4,10 @@ window.BODA = {
   novios: ["Angie", "David"],
   frase: "Busquen el reino de Dios por encima de todo lo demás y lleven una vida justa, y él les dará todo lo que necesiten.",
   fraseCita: "Mateo 6:33 (NTV)",
+  frase2: "¿Qué podemos decir acerca de cosas tan maravillosas como estas? Si Dios está a favor de nosotros, ¿quién podrá ponerse en nuestra contra?",
+  frase2Cita: "Romanos 8:31 (NTV)",   // va entre el programa y las fotos
+  // Nota que se ve antes de abrir el sobre. Sirve igual para uno o para varios invitados.
+  antes: "Recomendamos subir el volumen y tomarse un momento para leer la invitación. Hay varios detalles que no queremos que pasen por alto.",
   texto: "Nos casamos, y nos hace muy felices invitarte a celebrarlo con nosotros.",
   textoVarios: "Nos casamos, y nos hace muy felices invitarlos a celebrarlo con nosotros.",  // cuando la invitación es para dos o más
 
@@ -30,22 +34,26 @@ window.BODA = {
   personalVarios: "Esta invitación es personal: los {cupos} lugares reservados son solo para ustedes. No podremos recibir más acompañantes ni niños.",
 
   // Nuestra historia: las paradas del mapa, en orden. La cuarta es la pausa, donde el camino se separa.
-  // "foto", "texto" y "detalle" (otro dibujo, más pequeño) son opcionales y solo se ven al tocar el dibujo. Las fotos salen a color.
+  // Lo demás es opcional y solo se ve al tocar el dibujo: "texto", "cara" (dibujo pequeño junto al texto),
+  // "verso" (el versículo y su cita) y "fotos" (una o dos, salen a color).
   historia: [
-    { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg", foto: "",
+    { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg",
       texto: "En la sede Bogotá. Aquí empieza el mapa." },
-    { titulo: "Primera salida", lugar: "Torre Colpatria", fecha: "Marzo de 2019", dibujo: "arte/h2.svg", foto: "",
+    { titulo: "Primera salida", lugar: "Torre Colpatria", fecha: "Marzo de 2019", dibujo: "arte/h2.svg",
       texto: "Con Bogotá a nuestros pies." },
-    { titulo: "Novios", lugar: "", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg", foto: "", texto: "" },
-    { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg", foto: "",
-      texto: "Tomamos caminos distintos, y cada uno creció por su lado." },
-    { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg", foto: "", detalle: "arte/pizza.svg",
-      texto: "David iba bajando la rampa y Angie iba subiendo. Volvernos a encontrar fue un milagro. Nos fuimos a comer pizza y juguito, y ese fue nuestro reencuentro." },
-    { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", foto: "fotos/3-playa.jpg",
+    { titulo: "Novios", lugar: "", fecha: "11 de mayo de 2019", dibujo: "arte/h3.svg",
+      texto: "Chiste interno", cara: "arte/guino.svg" },
+    { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg",
+      texto: "Tomamos caminos distintos, y cada uno creció por su lado.",
+      verso: ["... más bien dejen que Dios los transforme en personas nuevas al cambiarles la manera de pensar.", "Romanos 12:2 (NTV)"] },
+    { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg",
+      texto: "Dios hizo posible lo imposible...",
+      verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR1960)"] },
+    { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", fotos: ["fotos/3-playa.jpg"],
       texto: "Un viaje, el mar y este atardecer." },
-    { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", foto: "fotos/2-anillo.jpg",
+    { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", fotos: ["fotos/2-anillo.jpg", "fotos/7-cachete.jpg"],
       texto: "La respuesta fue sí." },
-    { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg", foto: "",
+    { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg",
       texto: "La X marca el lugar: el Salón Garden de la Hacienda La Victoria. Aquí queremos verte." },
   ],
 
@@ -59,7 +67,7 @@ window.BODA = {
   // Las imágenes de ejemplo salen solas de las carpetas vestuario/mujeres y vestuario/hombres.
   vestuario: {
     resumen: "Formal campestre",
-    mujeres: "Vestido largo o midi, enterizo, o pantalón con blusa formal. Lo importante es que te sientas cómoda y bonita. Sin escote profundo.",
+    mujeres: "Vestido largo, vestido midi formal (a media pierna, siempre por debajo de la rodilla) o enterizo elegante. Lo importante es que te sientas cómoda y bonita. Sin escote profundo.",
     mujeresNota: "Recomendación importante: tacón grueso, porque hay césped.",
     hombres: "Traje formal, o saco con pantalón de vestir. La corbata es opcional y no hace falta smoking.",
     hombresNota: "El saco sí es importante: camisa y pantalón solos no bastan.",
@@ -94,7 +102,17 @@ window.BODA = {
     ["¿Hasta cuándo puedo confirmar?", "Hasta el {confirmarAntes}. Si algo cambia, abre tu mismo enlace y envía la respuesta de nuevo."],
   ],
 
-  contacto: { nombre: "Adriana Virviescas", rol: "Nuestra wedding planner", whatsapp: "573013898771" },
+  // Imagen resumen para el día de la boda. Solo la ve quien confirma que va. La fecha, las horas, el lugar, el contacto
+  // y el nombre del invitado salen solos. Para no mostrarla: resumen: "".
+  resumen: {
+    titulo: "Para ese día",
+    texto: "Esta imagen tiene lo necesario para el día de la boda. Se puede guardar en el celular y tenerla a la mano.",
+    vestuario: "Tacón grueso por el césped y abrigo para el frío.",
+    detalles: "Mapa y más detalles en la invitación",
+    codigo: "Escanea el código o mantenlo presionado para abrirla.",
+  },
+
+  contacto: { nombre: "Adriana Virviescas", rol: "Coordinadora del evento", whatsapp: "573013898771" },
 
   // Para cambiar una foto: sube otra a la carpeta "fotos" con el MISMO nombre.
   // El segundo dato es qué parte se ve si hay que recortar (horizontal y vertical).

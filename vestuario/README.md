@@ -4,7 +4,7 @@ Lo que haya en estas dos carpetas es lo que ven los invitados en "Código de ves
 
 | Carpeta | Qué va |
 | --- | --- |
-| `mujeres` | Vestidos, enterizos y pantalones formales |
+| `mujeres` | Vestidos largos o midi formales, y enterizos |
 | `hombres` | Trajes, o saco con pantalón de vestir |
 
 - **Subir:** entra a la carpeta, *Add file*, *Upload files*. Sirve cualquier nombre, en jpg, png o webp.
