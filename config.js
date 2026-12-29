@@ -45,10 +45,10 @@ window.BODA = {
       texto: "Chiste interno", cara: "arte/guino.svg" },
     { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg",
       texto: "Tomamos caminos distintos, y cada uno creció por su lado.",
-      verso: ["... más bien dejen que Dios los transforme en personas nuevas al cambiarles la manera de pensar.", "Romanos 12:2 (NTV)"] },
+      verso: ["... más bien dejen que Dios los transforme en personas nuevas al cambiarles la manera de pensar. ...porque la voluntad de Dios para ustedes es buena, agradable y perfecta.", "Romanos 12:2 (NTV)"] },
     { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg",
       texto: "Dios hizo posible lo imposible...",
-      verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR1960)"] },
+      verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR)"] },
     { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", fotos: ["fotos/3-playa.jpg"],
       texto: "Un viaje, el mar y este atardecer." },
     { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", fotos: ["fotos/2-anillo.jpg", "fotos/7-cachete.jpg"],
@@ -67,7 +67,7 @@ window.BODA = {
   // Las imágenes de ejemplo salen solas de las carpetas vestuario/mujeres y vestuario/hombres.
   vestuario: {
     resumen: "Formal campestre",
-    mujeres: "Vestido largo, vestido midi formal (a media pierna, siempre por debajo de la rodilla) o enterizo elegante. Lo importante es que te sientas cómoda y bonita. Sin escote profundo.",
+    mujeres: "Vestido largo o vestido midi formal (a media pierna, siempre por debajo de la rodilla). Lo importante es que te sientas cómoda y bonita. Sin escote profundo.",
     mujeresNota: "Recomendación importante: tacón grueso, porque hay césped.",
     hombres: "Traje formal, o saco con pantalón de vestir. La corbata es opcional y no hace falta smoking.",
     hombresNota: "El saco sí es importante: camisa y pantalón solos no bastan.",
