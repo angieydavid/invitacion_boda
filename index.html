@@ -228,7 +228,8 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .carrete{display:flex;gap:12px;width:calc(100% + 2*clamp(20px,6vw,44px));padding:4px 14px 12px;overflow-x:auto;overscroll-behavior-x:contain}
 .carrete img{flex:none;height:clamp(286px,79vw,340px);width:auto;max-width:78vw;object-fit:contain;mix-blend-mode:multiply}
 .desliza{font-size:15.5px!important;margin-top:-8px}
-@media(min-width:700px){.carrete{flex-wrap:wrap;justify-content:center;width:100%;padding:4px 0}.carrete img{height:290px}.desliza{display:none}}
+.carrete div{display:contents}
+@media(min-width:700px){.carrete{display:grid;width:100%;padding:4px 0}.carrete div{display:flex;justify-content:center;gap:12px}.carrete img{height:290px}.carrete .de5{gap:6px}.carrete .de5 img{height:270px}.desliza{display:none}}
 .aviso{font:600 18px/1.4 Figtree,sans-serif;color:var(--terra2);border-block:1.5px solid var(--terra);padding:12px 6px}
 .familia{width:100%;max-width:420px}
 .familia b{display:block;font:600 17px Figtree,sans-serif;margin-bottom:9px}
@@ -355,7 +356,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
   <div class="codigo papel"><img class="lacre" src="arte/sello.webp" loading="lazy" alt="">
     <h3>Código de vestuario</h3><p class="formal" id="formal"></p>
     <div class="lineal" id="lineal" aria-hidden="true"></div>
-    <div class="pareja"><p><b>Ellas</b>Vestido largo, midi formal o enterizo</p><p><b>Ellos</b>Traje, o saco con pantalón de vestir</p></div>
+    <div class="pareja"><p><b>Ellas</b>Vestido largo o midi formal</p><p><b>Ellos</b>Traje, o saco con pantalón de vestir</p></div>
     <button type="button" class="btn lleno" id="verVestuario">Ver ejemplos y paleta de colores</button></div>
   <div id="fichas"></div></section>
 
@@ -380,7 +381,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -430,7 +431,7 @@ const imagenes=async(carpeta,siNo=0)=>{const l=(await lista).filter(a=>a.startsW
  return l.length?l:Array.from({length:siNo},(_,k)=>`${carpeta}/${k+1}.webp`)};
 const estampa=src=>{const i=el('img','',{src,alt:'',loading:'lazy'});i.onerror=()=>i.remove();return i};
 const mujeres=imagenes('vestuario/mujeres',10),hombres=imagenes('vestuario/hombres',7),qr=imagenes('regalos').then(l=>l[0]);
-const carrete=fotos=>{const d=el('div','',{className:'carrete'});fotos.then(l=>d.append(...l.map(estampa)));return d};
+const carrete=fotos=>{const d=el('div','',{className:'carrete'});fotos.then(l=>{const n=l.length,k=[4,5,3].find(k=>!(n%k)||n%k===k-1)||4;for(let i=0;i<n;i+=k)d.append(el('div','',{className:'de'+k},...l.slice(i,i+k).map(estampa)))});return d};
 const desliza=()=>el('p','Desliza para ver más ideas',{className:'desliza'}),ve=B.vestuario,re=B.regalos,
  // las llaves con letras siempre llevan @ adelante; si es un celular, una cédula o un correo se deja igual
  llave=/^[a-z0-9]*[a-z][a-z0-9]*$/i.test(re.llave)?'@'+re.llave:re.llave;
