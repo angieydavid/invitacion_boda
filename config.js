@@ -45,7 +45,7 @@ window.BODA = {
       texto: "Chiste interno", cara: "arte/guino.svg" },
     { titulo: "Una pausa", lugar: "", fecha: "Mayo de 2021", dibujo: "arte/h4.svg",
       texto: "Tomamos caminos distintos, y cada uno creció por su lado.",
-      verso: ["... más bien dejen que Dios los transforme en personas nuevas al cambiarles la manera de pensar. ...porque la voluntad de Dios para ustedes es buena, agradable y perfecta.", "Romanos 12:2 (NTV)"] },
+      verso: ["... más bien dejen que Dios los transforme en personas nuevas al cambiarles la manera de pensar.", "Romanos 12:2 (NTV)"] },
     { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg",
       texto: "Dios hizo posible lo imposible...",
       verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR)"] },
