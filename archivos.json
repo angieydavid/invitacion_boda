@@ -1,3 +1,1 @@
----
----
-[{% for f in site.static_files %}{% if f.path contains '/vestuario/' or f.path contains '/regalos/' %}{{ f.path | jsonify }},{% endif %}{% endfor %}""]
+["/regalos/qr.jpeg", "/vestuario/hombres/1.webp", "/vestuario/hombres/2.webp", "/vestuario/hombres/3.webp", "/vestuario/hombres/4.webp", "/vestuario/hombres/5.webp", "/vestuario/hombres/6.webp", "/vestuario/hombres/7.webp", "/vestuario/mujeres/1.webp", "/vestuario/mujeres/10.webp", "/vestuario/mujeres/2.webp", "/vestuario/mujeres/3.webp", "/vestuario/mujeres/5.webp", "/vestuario/mujeres/6.webp", "/vestuario/mujeres/7.webp", "/vestuario/mujeres/8.webp", "/vestuario/mujeres/9.webp", ""]
