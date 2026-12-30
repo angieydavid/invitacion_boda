@@ -6,7 +6,7 @@ const W = 1080;
 const C = { papel: '#fffdf8', marfil: '#ebdfc9', oliva: '#434b2f', terra: '#b06f55', terra2: '#8a4b34', tinta: '#33382a' };
 const SERIF = '"Cormorant Garamond"', TEXTO = 'Figtree', LETRA = '"Pinyon Script"', NOMBRES = 'Playball';
 
-const carga = src => new Promise((ok, no) => { const i = new Image; i.onload = () => ok(i); i.onerror = no; i.src = src });
+const carga = src => new Promise((ok, no) => { const i = new Image; i.onload = () => ok(i); i.onerror = no; i.crossOrigin = 'anonymous'; i.src = src });
 
 export default async function resumen({ B, nombre, lugares, enlace, figuras }) {
   const R = B.resumen, base = ['lino', 'papel', 'encaje', 'sello', 'flor_azul', 'olivo', 'salon'].map(n => `arte/${n}.webp`);
