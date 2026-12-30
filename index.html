@@ -107,6 +107,7 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 .saludo{display:grid;gap:24px;justify-items:center;max-width:520px;margin-top:44px}
 .saludo>p:first-child{font:500 clamp(25px,6.5vw,31px)/1.28 var(--serif)}
 @media(min-width:900px){.portada{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:20px;padding-top:60px}.portada .foto{width:356px;margin:40px 0 0 -8px}.saludo{grid-column:1/-1;margin-top:64px}}
+.recuerda{font:600 clamp(16.5px,4.4vw,18px)/1.45 Figtree,sans-serif;color:var(--terra2);max-width:22em;white-space:pre-line}
 .versiculo{padding-block:26px clamp(56px,9vw,90px);display:grid;justify-items:center}
 .laurel{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin-bottom:16px}
 .laurel img{height:clamp(104px,28vw,140px);width:auto;transform:rotate(74deg);margin:-24px 16px}
@@ -119,9 +120,11 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 :is(.versiculo,.cita) small::before,:is(.versiculo,.cita) small::after{content:"";width:clamp(38px,12vw,80px);height:1.5px;background:currentColor;opacity:.55}
 .cuenta{background:var(--azul) var(--lino);background-blend-mode:multiply;color:#fffdf8;padding-block:48px 52px}
 .cuenta h2{color:#fffdf8;font-size:clamp(46px,12.8vw,74px)}
-#reloj{font-size:clamp(14.5px,4.55vw,21px);display:grid;grid-template-columns:repeat(4,1fr);max-width:680px;margin:20px auto 0}
+#reloj{font-size:clamp(14.5px,4.55vw,21px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:680px;margin:20px auto 0}
 #reloj div+div{border-left:1px solid rgba(255,253,248,.4)}
 #reloj b{display:block;font:600 clamp(46px,13.8vw,84px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#reloj.cinco{font-size:clamp(12.5px,3.5vw,19px)}
+#reloj.cinco b{font-size:clamp(32px,9.6vw,68px)}
 .nota{padding-block:clamp(60px,10vw,100px) 26px}
 .invitado{position:relative;width:min(100% - 14px,620px);margin:auto;padding:clamp(54px,14vw,84px) clamp(34px,9vw,84px) clamp(70px,18vw,94px);background:var(--papel) var(--hoja);background-blend-mode:multiply;box-shadow:0 1px 3px rgba(72,58,34,.34);z-index:0}
 .invitado::after{content:"";position:absolute;inset:11px;border:1px solid #cdbd9c;pointer-events:none}
@@ -150,6 +153,7 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 .parada>span{position:absolute;opacity:0;transition:opacity .8s .5s}
 .parada.ya>span{opacity:1}
 .parada b{display:block;font:400 calc(var(--u)*24)/1.42 var(--mano);white-space:nowrap}
+.parada .cola{margin-bottom:.3em}
 .parada i{display:block;font:400 calc(var(--u)*22)/1.16 var(--caps);letter-spacing:.055em;text-transform:uppercase}
 .parada:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.1em}
 
@@ -181,6 +185,20 @@ section{position:relative;padding:clamp(54px,9vw,96px) max(18px,4vw);text-align:
 #programa img{width:100%;max-height:130px;aspect-ratio:34/24;object-fit:contain}
 #programa b{display:block;font:700 clamp(18px,5vw,25px)/1.15 var(--serif);font-variant-numeric:lining-nums}
 #programa i{display:block;font:italic 500 clamp(25px,7vw,32px)/1.15 var(--serif);color:var(--terra2)}
+
+/* ---------- Playlist ---------- */
+.playlist{display:grid;justify-items:center;gap:18px;background:var(--terra2) var(--lino);background-blend-mode:multiply;color:#fffdf8;padding-block:52px 60px}
+.playlist h2{color:inherit}
+.playlist p{font:500 clamp(23px,6vw,28px)/1.3 var(--serif);max-width:20em}
+.album{--w:min(56vw,310px);position:relative;display:block;width:calc(var(--w)*1.54);margin:12px 0 10px;color:var(--oliva2)}
+.funda{position:relative;display:grid;gap:calc(var(--w)*.035);width:var(--w);padding:calc(var(--w)*.045);transform:rotate(-2deg)}
+.funda img{width:100%}
+.funda .baila{aspect-ratio:1;object-fit:cover}
+.vinilo{position:absolute;right:0;top:calc(var(--w)*.1);width:calc(var(--w)*1);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#1f1f1a 0 1.2px,#2d2d27 1.6px 3px);box-shadow:0 2px 3px rgba(30,20,12,.5),0 12px 22px rgba(30,20,12,.42)}
+.vinilo::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 32deg,#fff0 0 5%,#ffffff38 10%,#fff0 16% 54%,#ffffff2b 60%,#fff0 66%)}
+.vinilo>span{position:absolute;inset:0;display:grid;place-items:center;animation:gira 9s linear infinite}
+.vinilo img{width:37%}
+@keyframes gira{to{transform:rotate(1turn)}}
 
 /* ---------- Fotos ---------- */
 .fotos{padding-inline:0;overflow:clip}
@@ -244,8 +262,15 @@ dialog[open]{animation:sale .45s cubic-bezier(.2,.9,.3,1)}
 .hoja .foto{cursor:default;width:min(94%,350px);margin:12px 0 10px;transform:rotate(-1.5deg)}
 .cara{display:inline-block;width:2.05em;margin:0 0 0 .42em;vertical-align:-.7em}
 .dos{display:grid;width:100%;max-width:440px;padding:0 4px}
-.hoja .dos .foto{width:78%}
-.hoja .dos .foto+.foto{justify-self:end;margin-top:-26px;transform:rotate(2.2deg)}
+.hoja figure{margin:0}
+.una{width:min(94%,350px)}
+.hoja figure .foto{width:100%}
+.hoja .dos figure{width:78%}
+.hoja .dos figure+figure{justify-self:end;margin-top:-26px}
+.hoja .dos figure+figure .foto{transform:rotate(2.2deg)}
+.hoja figcaption{font:600 17px/1.35 Figtree,sans-serif;color:var(--terra2);margin-top:16px;text-wrap:balance}
+.hoja figcaption b{display:block;margin-bottom:5px;font:400 25px/1.5 var(--mano);color:var(--pluma)}
+.hoja .dos.pies figure+figure{margin-top:20px}
 .hoja>.escena{width:min(100%,400px)}
 .fecha{font:600 18px Figtree,sans-serif;color:var(--terra2)}
 .fecha.grande{font-size:21px;line-height:1.4;white-space:pre-line}
@@ -295,7 +320,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 </div>
 
 <nav id="marcas" aria-label="Partes de la invitación">
-  <a href="#historia" style="--c:#6b774c">Historia</a><a href="#lugar" style="--c:#5b7280">Lugar</a><a href="#dia" style="--c:#8a4b34">El día</a><a href="#detalles" style="--c:#434b2f">Detalles</a><a href="#confirmar" style="--c:#2f4256">Confirmar</a>
+  <a href="#historia" style="--c:#6b774c">Historia</a><a href="#lugar" style="--c:#5b7280">Lugar</a><a href="#dia" style="--c:#8a4b34">El día</a><a href="#detalles" style="--c:#434b2f">Detalles</a><a href="#confirmar" style="--c:#2f4256" hidden>Confirmar</a>
 </nav>
 <button id="musica" class="papel" aria-label="Música" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="raya" d="M3 3l18 18"/></svg></button>
 
@@ -314,7 +339,8 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
   <button class="foto" id="portadaFoto"></button>
   <div class="saludo sube">
     <p data-t="texto"></p>
-    <a class="btn lleno" id="paso" href="#confirmar">Confirmar asistencia</a>
+    <p class="recuerda"></p>
+    <a class="btn lleno" id="paso" href="#resumen" hidden>Ver el resumen del día</a>
   </div>
 </section>
 
@@ -346,6 +372,12 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 <section class="dia-sec" id="dia">
   <h2>El día</h2>
   <div class="papel sube"><ol id="programa"></ol><img class="flor" src="arte/olivo.webp" loading="lazy" alt="" style="right:-26px;top:-62px;width:104px;transform:rotate(38deg)"></div>
+</section>
+
+<section class="playlist" id="playlist" hidden>
+  <h2></h2><p></p>
+  <a class="album sube"><span class="vinilo"><span><img src="arte/sello.webp" loading="lazy" alt=""></span></span><span class="funda papel"></span></a>
+  <a class="btn">Escuchar en Spotify</a>
 </section>
 
 <section class="versiculo"><div class="laurel"><img src="arte/olivo.webp" loading="lazy" alt=""><img src="arte/olivo.webp" loading="lazy" alt=""></div><p class="sube" data-t="frase2"></p><small data-t="frase2Cita"></small></section>
@@ -381,7 +413,7 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
@@ -406,6 +438,9 @@ for(const [h,t,d] of B.programa)$('programa').append(el('li','',{},d?el('img',''
 const wa=()=>{const c=B.contacto;return el('a','Escribir por WhatsApp',{className:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hola, tengo una pregunta sobre la boda de '+B.novios.join(' y ')+'.')})};
 if(B.contacto.whatsapp)$('contacto').append(el('p','¿Tienes dudas? Escríbele a '+B.contacto.nombre+', '+B.contacto.rol.toLowerCase()+'.'),el('div','',{className:'btns'},wa()));
 
+// el botón de confirmar está solo al final. Aquí va un recordatorio, hasta que el invitado responde
+let varios=false,listo=false;const recuerda=()=>listo||casados()?'':llena((varios&&B.recordatorioVarios)||B.recordatorio||'').replace('. ','.\n'),avisa=()=>todos('.saludo .recuerda').forEach(e=>e.textContent=recuerda());
+
 // ---------- Ventanas emergentes ----------
 const V=$('ventana'),hoja=$('hoja'),pareja=B.novios.join(' y ');let volver;
 const cierra=()=>{if(V.open)history.back()};
@@ -423,6 +458,12 @@ const foto=([src,pos],clase='',alt=pareja)=>{const i=el('img','',{src,alt,loadin
  b.onclick=()=>{const g=i.cloneNode();g.style.objectPosition='';abre(pareja,el('div','',{className:'foto'},g))};return b};
 $('portadaFoto').replaceWith(foto(B.fotos.portada,'encaje'));
 $('collage').append(foto(B.fotos.atras,'atras'),foto(B.fotos.grande,'grande'),el('div','',{className:'tira'},...B.fotos.tira.map(f=>foto(f))));
+
+// ---------- Playlist ----------
+// al salir para Spotify se apaga la canción de la invitación, para que no suenen las dos
+const pl=B.playlist;if(pl?.enlace){const s=$('playlist'),[h,p,album,btn]=s.children,baila=el('img','',{className:'baila',src:pl.foto,alt:pareja,loading:'lazy',onerror:()=>baila.remove()});
+ h.textContent=pl.titulo;p.textContent=pl.texto;baila.style.filter=B.filtroFotos;album.lastElementChild.append(baila,pl.codigo?el('img','',{src:pl.codigo,alt:'Código de Spotify para escanear',loading:'lazy',width:400,height:100}):'');
+ [album,btn].forEach(a=>Object.assign(a,{href:pl.enlace,target:'_blank',rel:'noopener',onclick:()=>toca(false)}));s.hidden=false}
 
 // ---------- Para tener en cuenta ----------
 // archivos.json es la lista de lo que hay en las carpetas "vestuario" y "regalos". GitHub la rehace con cada cambio.
@@ -465,13 +506,13 @@ for(const [t,i,r,f] of fichas)$('fichas').append(el('button','',{type:'button',c
 // Cada plano es una hoja de w por h. p = [x, y, ancho] de cada dibujo y [x, y, ancho, giro] de su letrero.
 // c = tramos del camino entre un dibujo y el siguiente. En la pausa son dos: se separan y se vuelven a juntar.
 const PLANOS=[
- {w:400,h:3078,f:1,t:24,x:[36,2938],p:[[[14,186,300],[24,384,280,-2]],[[96,506,292],[108,694,276,2]],[[24,806,168],[186,872,206,-4]],[[20,1102,360],[90,1376,220,0]],[[14,1500,372],[35,1820,330,0]],[[12,2004,330],[36,2212,290,-2]],[[66,2338,322],[88,2552,300,2]],[[74,2698,288],[74,2958,288,0]]],c:[["M322 338C331 341 339 343 348 347S362 356 365 364S370 381 371 390S372 408 371 417S366 435 359 440S343 445 335 441S322 429 322 420S327 403 335 399S352 395 358 400S369 414 373 422S379 439 381 448S384 466 383 475S379 492 375 499S368 516 364 524"],["M84 656C76 659 67 661 59 663S42 669 37 676S31 692 31 700S32 717 33 725S36 743 39 751S49 765 58 766S75 765 80 758S86 742 83 735S71 721 63 721S48 727 43 734S34 748 30 755S24 772 25 780S31 796 37 802S48 815 54 822"],["M206 985C215 986 223 987 232 987S249 989 257 990S274 991 283 993S299 995 308 996S325 999 333 999S352 1001 356 996S356 981 350 976S334 969 326 972S312 981 311 989S312 1006 319 1011S332 1021 339 1026S355 1036 358 1041S351 1050 343 1051S326 1051 318 1051S300 1051 292 1052S275 1054 267 1057S251 1064 244 1069S230 1078 223 1083S209 1093 202 1098"],["M178 1130C171 1124 165 1118 159 1112S146 1101 138 1097S121 1091 112 1091S95 1092 87 1095S70 1101 63 1106S50 1117 45 1124S35 1139 31 1147S23 1162 20 1171S16 1187 14 1196S12 1213 12 1222S12 1239 13 1248S16 1266 17 1275S21 1292 24 1300S30 1316 34 1324S42 1340 46 1347S56 1362 61 1369S72 1383 77 1390S89 1403 95 1409S108 1421 115 1427S128 1437 135 1442S150 1453 157 1458S172 1468 179 1473S193 1483 200 1488","M222 1130C229 1124 235 1118 241 1112S254 1101 262 1097S279 1091 288 1091S305 1092 313 1095S330 1101 337 1106S350 1117 355 1124S365 1139 369 1147S377 1162 380 1171S384 1187 386 1196S388 1213 388 1222S388 1239 387 1248S384 1266 383 1275S379 1292 376 1300S370 1316 366 1324S358 1340 354 1347S344 1362 339 1369S328 1383 323 1390S311 1403 305 1409S292 1421 285 1427S272 1437 265 1442S250 1453 243 1458S228 1468 221 1473S207 1483 200 1488"],["M372 1822C375 1830 378 1838 380 1847S385 1863 386 1871S387 1888 386 1897S384 1914 382 1923S379 1939 377 1947S371 1964 364 1969S348 1973 341 1968S331 1955 331 1947S339 1932 346 1929S363 1929 369 1934S378 1949 381 1957S385 1974 385 1982S380 1998 373 2002S357 2008 348 2011S331 2015 323 2016S306 2018 298 2019S281 2021 272 2022"],["M34 2216C30 2223 24 2231 21 2238S16 2255 17 2263S20 2280 22 2288S28 2304 32 2312S41 2327 49 2330S66 2330 72 2324S80 2310 78 2302S69 2288 61 2286S44 2287 39 2293S32 2309 31 2317S29 2335 30 2343S35 2359 42 2364S58 2369 66 2371S84 2374 92 2376"],["M62 2552C56 2559 50 2565 44 2571S33 2584 29 2592S23 2608 22 2617S22 2634 22 2643S24 2660 26 2668S29 2686 33 2693S44 2707 52 2707S69 2703 73 2696S78 2679 73 2672S61 2660 52 2661S37 2668 33 2676S28 2693 27 2701S24 2719 23 2727S21 2744 20 2753S18 2770 18 2779S18 2796 18 2805S19 2822 20 2831S22 2848 24 2857S27 2874 29 2882S32 2899 34 2908"]]},
- {w:1000,h:2020,f:1.22,t:30,x:[520,1868],p:[[[50,204,370],[70,452,330,-2]],[[590,214,350],[600,442,330,1.5]],[[112,600,190],[60,838,300,-2]],[[540,666,380],[610,958,240,0]],[[528,1084,400],[548,1430,360,0]],[[40,1076,400],[80,1332,320,-1.5]],[[60,1542,400],[90,1808,340,1.5]],[[566,1570,350],[571,1886,340,0]]],c:[["M430 338C439 338 447 338 456 337S473 335 480 331S495 322 501 316S514 305 520 299S531 286 534 278S538 261 534 253S523 240 515 238S498 237 491 242S480 255 479 263S482 280 487 287S498 300 504 306S517 317 524 321S539 330 548 331S564 329 571 325S586 316 594 312"],["M582 430C576 436 570 442 564 449S552 462 546 468S534 480 527 485S512 494 504 497S487 501 478 502S461 503 452 503S435 502 427 497S416 485 416 476S419 459 425 453S439 444 448 444S464 449 469 455S477 470 476 478S470 494 463 500S450 511 442 515S427 524 420 528S404 535 396 538S379 544 371 546S354 547 345 545S328 542 320 540S302 538 294 540S278 546 272 552S259 564 254 571S242 584 236 590"],["M326 664C335 664 343 664 352 665S369 665 378 664S395 661 403 658S419 651 427 647S442 639 449 635S464 625 470 619S481 606 483 598S482 581 477 574S464 562 456 561S439 563 432 568S422 582 421 590S424 607 429 614S442 625 450 629S465 637 473 641S490 647 498 648S515 651 524 649S540 642 546 637S559 625 566 620S579 608 586 603S601 596 609 594S626 590 635 589S652 588 661 589S678 591 686 595S700 604 705 611S714 626 718 633S726 649 731 656"],["M706 696C700 690 694 684 688 678S675 665 668 660S653 652 645 650S628 648 619 649S602 652 595 655S580 663 574 669S563 683 558 690S550 706 547 714S541 730 538 738S535 755 534 764S533 781 533 790S534 807 535 816S538 832 540 840S544 857 547 865S552 882 556 890S564 905 568 913S577 928 581 935S591 949 596 956S607 970 613 977S624 990 630 996S643 1007 649 1013S662 1024 669 1029S683 1040 689 1045S703 1056 710 1061S723 1072 730 1078","M754 696C760 690 766 684 772 678S785 665 792 660S807 652 815 650S832 648 841 649S858 652 865 655S880 663 886 669S897 683 902 690S910 706 913 714S919 730 922 738S925 755 926 764S927 781 927 790S926 807 925 816S922 832 920 840S916 857 913 865S908 882 904 890S896 905 892 913S883 928 879 935S869 949 864 956S853 970 847 977S836 990 830 996S817 1007 811 1013S798 1024 791 1029S777 1040 771 1045S757 1056 750 1061S737 1072 730 1078"],["M524 1392C516 1391 507 1390 501 1385S491 1372 487 1365S480 1349 477 1341S471 1325 469 1317S465 1301 465 1293S469 1277 476 1275S493 1275 500 1280S510 1293 510 1301S505 1317 499 1321S483 1328 476 1325S465 1314 467 1305S471 1289 474 1281S479 1265 481 1257S486 1241 486 1233S485 1216 480 1209S468 1197 461 1192S448 1182 442 1176"],["M52 1342C47 1349 42 1356 37 1363S27 1377 24 1385S20 1401 20 1410S21 1427 23 1436S27 1452 29 1460S35 1477 40 1484S52 1496 61 1495S77 1490 81 1483S86 1467 82 1459S71 1446 63 1445S46 1447 41 1453S34 1469 33 1478S31 1495 31 1504S31 1520 34 1528S41 1544 48 1549S64 1556 72 1558S89 1562 97 1563S114 1567 122 1570"],["M468 1732C477 1731 485 1730 494 1728S509 1723 515 1717S526 1703 530 1695S538 1680 541 1672S547 1655 547 1646S546 1630 541 1624S527 1614 519 1614S502 1619 497 1626S491 1642 494 1650S503 1664 508 1670S521 1682 527 1688S540 1699 546 1706S558 1718 562 1725S567 1741 567 1750S565 1767 562 1776S556 1792 553 1800S545 1815 540 1821S529 1835 524 1842"]]}];
+ {w:400,h:3558,f:1,t:24,x:[36,3418],p:[[[14,186,300],[24,384,280,-2]],[[96,506,292],[108,694,276,2]],[[24,806,168],[186,872,206,-4]],[[20,1102,360],[90,1376,220,0]],[[14,1500,372],[35,1820,330,0]],[[34,2036,332],[35,2302,330,-1.5]],[[12,2484,330],[36,2692,290,-2]],[[66,2818,322],[88,3032,300,2]],[[74,3178,288],[74,3438,288,0]]],c:[["M322 338C331 341 339 343 348 347S362 356 365 364S370 381 371 390S372 408 371 417S366 435 359 440S343 445 335 441S322 429 322 420S327 403 335 399S352 395 358 400S369 414 373 422S379 439 381 448S384 466 383 475S379 492 375 499S368 516 364 524"],["M84 656C76 659 67 661 59 663S42 669 37 676S31 692 31 700S32 717 33 725S36 743 39 751S49 765 58 766S75 765 80 758S86 742 83 735S71 721 63 721S48 727 43 734S34 748 30 755S24 772 25 780S31 796 37 802S48 815 54 822"],["M206 985C215 986 223 987 232 987S249 989 257 990S274 991 283 993S299 995 308 996S325 999 333 999S352 1001 356 996S356 981 350 976S334 969 326 972S312 981 311 989S312 1006 319 1011S332 1021 339 1026S355 1036 358 1041S351 1050 343 1051S326 1051 318 1051S300 1051 292 1052S275 1054 267 1057S251 1064 244 1069S230 1078 223 1083S209 1093 202 1098"],["M178 1130C171 1124 165 1118 159 1112S146 1101 138 1097S121 1091 112 1091S95 1092 87 1095S70 1101 63 1106S50 1117 45 1124S35 1139 31 1147S23 1162 20 1171S16 1187 14 1196S12 1213 12 1222S12 1239 13 1248S16 1266 17 1275S21 1292 24 1300S30 1316 34 1324S42 1340 46 1347S56 1362 61 1369S72 1383 77 1390S89 1403 95 1409S108 1421 115 1427S128 1437 135 1442S150 1453 157 1458S172 1468 179 1473S193 1483 200 1488","M222 1130C229 1124 235 1118 241 1112S254 1101 262 1097S279 1091 288 1091S305 1092 313 1095S330 1101 337 1106S350 1117 355 1124S365 1139 369 1147S377 1162 380 1171S384 1187 386 1196S388 1213 388 1222S388 1239 387 1248S384 1266 383 1275S379 1292 376 1300S370 1316 366 1324S358 1340 354 1347S344 1362 339 1369S328 1383 323 1390S311 1403 305 1409S292 1421 285 1427S272 1437 265 1442S250 1453 243 1458S228 1468 221 1473S207 1483 200 1488"],["M30 1822C27 1830 24 1838 21 1847S16 1862 15 1871S13 1888 14 1897S15 1914 17 1923S19 1939 21 1947S25 1965 29 1972S43 1981 51 1979S66 1970 67 1962S66 1946 59 1941S43 1935 36 1939S24 1951 22 1959S17 1975 16 1983S16 2001 19 2009S26 2025 32 2031S45 2042 52 2045S68 2052 76 2056"],["M372 2302C375 2310 378 2318 380 2327S385 2343 386 2351S387 2368 386 2377S384 2394 382 2403S379 2419 377 2427S371 2444 364 2449S348 2453 341 2448S331 2435 331 2427S339 2412 346 2409S363 2409 369 2414S378 2429 381 2437S385 2454 385 2462S380 2478 373 2482S357 2488 348 2491S331 2495 323 2496S306 2498 298 2499S281 2501 272 2502"],["M34 2696C30 2703 24 2711 21 2718S16 2735 17 2743S20 2760 22 2768S28 2784 32 2792S41 2807 49 2810S66 2810 72 2804S80 2790 78 2782S69 2768 61 2766S44 2767 39 2773S32 2789 31 2797S29 2815 30 2823S35 2839 42 2844S58 2849 66 2851S84 2854 92 2856"],["M62 3032C56 3039 50 3045 44 3051S33 3064 29 3072S23 3088 22 3097S22 3114 22 3123S24 3140 26 3148S29 3166 33 3173S44 3187 52 3187S69 3183 73 3176S78 3159 73 3152S61 3140 52 3141S37 3148 33 3156S28 3173 27 3181S24 3199 23 3207S21 3224 20 3233S18 3250 18 3259S18 3276 18 3285S19 3302 20 3311S22 3328 24 3337S27 3354 29 3362S32 3379 34 3388"]]},
+ {w:1000,h:2500,f:1.22,t:30,x:[748,2352],p:[[[50,204,370],[70,452,330,-2]],[[590,214,350],[600,442,330,1.5]],[[112,600,190],[60,838,300,-2]],[[540,666,380],[610,958,240,0]],[[528,1084,400],[548,1430,360,0]],[[58,1074,376],[66,1376,360,-1.5]],[[40,1600,400],[80,1856,320,-1.5]],[[560,1606,400],[590,1874,340,1.5]],[[325,2046,350],[330,2364,340,0]]],c:[["M430 338C439 338 447 338 456 337S473 335 480 331S495 322 501 316S514 305 520 299S531 286 534 278S538 261 534 253S523 240 515 238S498 237 491 242S480 255 479 263S482 280 487 287S498 300 504 306S517 317 524 321S539 330 548 331S564 329 571 325S586 316 594 312"],["M582 430C576 436 570 442 564 449S552 462 546 468S534 480 527 485S512 494 504 497S487 501 478 502S461 503 452 503S435 502 427 497S416 485 416 476S419 459 425 453S439 444 448 444S464 449 469 455S477 470 476 478S470 494 463 500S450 511 442 515S427 524 420 528S404 535 396 538S379 544 371 546S354 547 345 545S328 542 320 540S302 538 294 540S278 546 272 552S259 564 254 571S242 584 236 590"],["M326 664C335 664 343 664 352 665S369 665 378 664S395 661 403 658S419 651 427 647S442 639 449 635S464 625 470 619S481 606 483 598S482 581 477 574S464 562 456 561S439 563 432 568S422 582 421 590S424 607 429 614S442 625 450 629S465 637 473 641S490 647 498 648S515 651 524 649S540 642 546 637S559 625 566 620S579 608 586 603S601 596 609 594S626 590 635 589S652 588 661 589S678 591 686 595S700 604 705 611S714 626 718 633S726 649 731 656"],["M706 696C700 690 694 684 688 678S675 665 668 660S653 652 645 650S628 648 619 649S602 652 595 655S580 663 574 669S563 683 558 690S550 706 547 714S541 730 538 738S535 755 534 764S533 781 533 790S534 807 535 816S538 832 540 840S544 857 547 865S552 882 556 890S564 905 568 913S577 928 581 935S591 949 596 956S607 970 613 977S624 990 630 996S643 1007 649 1013S662 1024 669 1029S683 1040 689 1045S703 1056 710 1061S723 1072 730 1078","M754 696C760 690 766 684 772 678S785 665 792 660S807 652 815 650S832 648 841 649S858 652 865 655S880 663 886 669S897 683 902 690S910 706 913 714S919 730 922 738S925 755 926 764S927 781 927 790S926 807 925 816S922 832 920 840S916 857 913 865S908 882 904 890S896 905 892 913S883 928 879 935S869 949 864 956S853 970 847 977S836 990 830 996S817 1007 811 1013S798 1024 791 1029S777 1040 771 1045S757 1056 750 1061S737 1072 730 1078"],["M524 1392C515 1391 506 1390 500 1385S489 1370 486 1362S479 1346 476 1338S470 1321 468 1312S464 1295 465 1287S475 1274 484 1274S501 1279 505 1285S511 1302 508 1310S497 1324 489 1326S471 1325 468 1318S467 1301 470 1293S475 1276 478 1268S484 1250 485 1242S487 1224 484 1216S473 1202 466 1196S453 1186 446 1180"],["M52 1392C47 1399 41 1405 35 1412S25 1425 21 1433S16 1449 16 1458S16 1475 18 1483S25 1499 31 1505S44 1515 52 1520S67 1528 74 1531S91 1538 99 1540S116 1546 124 1543S134 1533 133 1525S125 1509 117 1506S101 1506 95 1511S86 1526 87 1534S97 1545 106 1545S122 1542 130 1539S147 1535 156 1533S173 1529 181 1529S198 1530 205 1534S220 1544 226 1550S238 1561 244 1568S256 1580 262 1586"],["M452 1772C460 1772 469 1773 477 1770S491 1761 497 1756S509 1744 514 1737S524 1724 527 1716S528 1699 523 1693S510 1682 502 1682S486 1686 481 1693S475 1708 478 1716S486 1730 491 1736S504 1748 510 1752S524 1762 532 1765S548 1770 556 1772"],["M944 1884C948 1892 953 1899 957 1906S967 1921 970 1929S976 1945 976 1953S974 1970 971 1979S966 1995 962 2003S955 2018 950 2025S938 2037 930 2037S913 2033 908 2026S902 2010 904 2002S913 1987 921 1985S938 1983 945 1987S956 2000 958 2008S961 2025 961 2034S961 2050 961 2059S960 2076 958 2085S956 2102 954 2110S950 2127 947 2136S942 2152 939 2160S932 2176 929 2183S921 2199 917 2206S907 2221 902 2228S890 2240 884 2245S869 2254 862 2258S846 2266 838 2270S823 2277 815 2281S800 2290 793 2295S779 2305 773 2310S759 2321 752 2326"]]}];
 const L=$('lienzo'),ruta=$('ruta'),mitades=[...$('marca').children];let plano,tramos=[],tabla=[],largo=0,va=0,meta=0,anda=0;
-const paradas=B.historia.map((h,i)=>{const b=el('button','',{type:'button',className:'parada'},el('img','',{src:h.dibujo,alt:''}),el('span','',{},el('b',h.titulo),...[h.lugar,h.fecha].filter(Boolean).map(t=>el('i',t))));
+const paradas=B.historia.map((h,i)=>{const b=el('button','',{type:'button',className:'parada'},el('img','',{src:h.dibujo,alt:''}),el('span','',{},el('b',h.titulo,{className:/[gjy]/.test(h.titulo)?'cola':''}),...[h.lugar,h.fecha].filter(Boolean).map(t=>el('i',t))));
  b.onclick=()=>abre(h.titulo,el('p',[h.lugar,h.fecha].filter(Boolean).join('\n'),{className:'fecha grande'}),el('img','',{className:'escena',src:h.dibujo,alt:''}),h.texto&&el('p',h.texto,{className:'cuento'},h.cara&&el('img','',{className:'cara',src:h.cara,alt:''})||''),h.verso&&el('div','',{className:'cita'},el('p',h.verso[0]),el('small',h.verso[1])),
-  h.fotos?.length&&el('div','',{className:h.fotos.length>1?'dos':''},...h.fotos.map(f=>el('div','',{className:'foto'},el('img','',{src:f,alt:pareja})))),
-  i===B.historia.length-1&&el('a','Confirmar asistencia',{className:'btn lleno',href:'#confirmar',onclick:e=>{e.preventDefault();cierra();setTimeout(()=>$('confirmar').scrollIntoView(),60)}}));
+  h.fotos?.length&&el('div','',{className:h.fotos.length<2?'una':Array.isArray(h.fotos[0])?'dos pies':'dos'},...h.fotos.map(f=>[].concat(f)).map(([src,quien,cuando])=>el('figure','',{},el('div','',{className:'foto'},el('img','',{src,alt:quien||pareja})),quien?el('figcaption','',{},el('b',quien),cuando||''):''))),
+  i===B.historia.length-1&&recuerda()&&el('p',recuerda(),{className:'recuerda'}));
  L.append(b);return b});
 const traza=()=>{const w=L.clientWidth,P=PLANOS[w>=700?1:0],u=w/P.w;if(plano===P&&L.dataset.w==w)return;plano=P;L.dataset.w=w;
  L.style.height=P.h*u+'px';L.style.setProperty('--u',u+'px');ruta.setAttribute('viewBox',`0 0 ${P.w} ${P.h}`);L.querySelector('.titular').style.top=P.t*u+'px';
@@ -499,7 +540,7 @@ traza();new ResizeObserver(()=>requestAnimationFrame(traza)).observe($('mapa'));
 const alVer=(sel,threshold)=>{const ojo=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');ojo.unobserve(e.target)}}),{threshold});todos(sel).forEach(e=>ojo.observe(e))};
 alVer('.sube',.18);alVer('.parada,#dibujo',.4);
 new IntersectionObserver(([e])=>$('marcas').classList.toggle('ver',!e.isIntersecting)).observe($('portada'));
-const marcas=[...todos('#marcas a')],zona=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)marcas.forEach(a=>a.classList.toggle('aqui',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -54% 0px'});
+const marcas=[...todos('#marcas a')],zona=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)marcas.forEach(a=>{const s=a.hash==='#'+e.target.id;a.classList.toggle('aqui',s);if(s)a.hidden=false})}),{rootMargin:'-45% 0px -54% 0px'});
 marcas.forEach(a=>zona.observe($(a.hash.slice(1))));
 
 // ---------- Música ----------
@@ -562,15 +603,21 @@ $('otra').onclick=()=>{scrollTo({top:0,behavior:'instant'});vivas.forEach(a=>a.c
 Promise.race([Promise.all([...[...S.querySelectorAll('img')].map(i=>i.decode()),...['Playball','Pinyon Script'].map(f=>document.fonts.load(`30px "${f}"`,'P')),document.fonts.load('600 14px Figtree','T')].map(p=>p.catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{S.classList.add('listo');busca.then(ponTema)});
 mide();addEventListener('resize',()=>abierto||mide());document.fonts?.ready.then(()=>abierto||mide());
 
-// ---------- Conteo regresivo ----------
-const tic=()=>{const t=Math.floor((new Date(B.ceremonia)-Date.now())/1e3);if(t<=0){$('falta').textContent='¡Llegó el día!';$('reloj').textContent='';return}
- $('reloj').innerHTML=[[Math.floor(t/86400),'días'],[Math.floor(t/3600)%24,'horas'],[Math.floor(t/60)%60,'minutos'],[t%60,'segundos']].map(([n,u])=>`<div><b>${n}</b>${u}</div>`).join('')};
+// ---------- Conteo ----------
+// Hasta la ceremonia va hacia atrás. Desde la hora de "casados" cuenta el tiempo de casados, con años cuando ya cumplan el primero.
+const desde=new Date(B.casados||B.ceremonia),casados=()=>new Date>=desde;
+const tic=()=>{const hoy=new Date,ya=casados();let t=(new Date(B.ceremonia)-hoy)/1e3,a=0;
+ if(ya){const f=new Date(desde);a=hoy.getFullYear()-f.getFullYear();f.setFullYear(f.getFullYear()+a);if(f>hoy){a--;f.setFullYear(f.getFullYear()-1)}t=(hoy-f)/1e3}
+ $('falta').textContent=ya?'Llevamos casados':t>0?'Faltan':'¡Llegó el día!';t=Math.floor(t);
+ const p=t<0?[]:[[a,'años'],[Math.floor(t/86400),'días'],[Math.floor(t/3600)%24,'horas'],[Math.floor(t/60)%60,'minutos'],[t%60,'segundos']].slice(a?0:1);
+ $('reloj').className=a?'cinco':'';$('reloj').innerHTML=p.map(([n,u])=>`<div><b>${n}</b>${n===1?u.slice(0,-1):u}</div>`).join('')};
 tic();setInterval(tic,1e3);
 
 // ---------- Invitado y confirmación ----------
 const muestra=!B.api;let cupos=0,nombre='';$('paraquien').textContent='ti';$('personal').textContent=B.personal;
 const invitado=d=>{cupos=d.cupos;nombre=d.nombre;$('para').textContent='Para '+nombre;$('paraquien').textContent=nombre;$('personal').textContent=(cupos>1?B.personalVarios:B.personal).replace('{cupos}',cupos);
  $('para').classList.toggle('largo',nombre.length>20);todos('.varios').forEach(e=>e.hidden=cupos<2);
+ varios=cupos>1;listo=!!d.respuesta;avisa();
  if(cupos>1){document.querySelector('[data-t=texto]').textContent=B.textoVarios||B.texto;$('va-si').nextSibling.data='Sí, ahí estaremos';$('va-no').nextSibling.data='No podremos ir';
   $('titulo').textContent='¿Nos acompañan?';$('plazo').textContent=$('plazo').textContent.replace('confirma ','confirmen ')}
  $('asisten').replaceChildren(...Array.from({length:cupos},(_,k)=>new Option(k+1,k+1)));$('asisten').value=d.asisten||cupos;
@@ -578,9 +625,8 @@ const invitado=d=>{cupos=d.cupos;nombre=d.nombre;$('para').textContent='Para '+n
  if(d.respuesta){$(d.respuesta==='No'?'va-no':'va-si').checked=true;$('aviso').textContent='Ya tenemos tu respuesta. Si algo cambió, puedes enviarla de nuevo.';ver();resumen(d.respuesta==='No'?0:+d.asisten||cupos)}};
 const ver=()=>$('si').hidden=!$('va-si').checked;
 // Imagen resumen: solo para quien confirma que va. Se dibuja cuando el invitado se acerca a ella.
-let turno=0;const resumen=lugares=>{const s=$('resumen'),R=B.resumen,mio=++turno,[h,p,i]=s.children,paso=(t,a)=>Object.assign($('paso'),{textContent:t,href:a}),
-  quita=()=>{s.hidden=true;paso('Confirmar asistencia','#confirmar')};s.querySelector('button')?.remove();if(!R||!lugares)return quita();
- s.hidden=false;h.textContent=R.titulo;p.textContent=R.texto;i.removeAttribute('src');paso('Ver el resumen del día','#resumen');
+let turno=0;const resumen=lugares=>{const s=$('resumen'),R=B.resumen,mio=++turno,[h,p,i]=s.children,quita=()=>s.hidden=$('paso').hidden=true;s.querySelector('button')?.remove();if(!R||!lugares)return quita();
+ s.hidden=false;h.textContent=R.titulo;p.textContent=R.texto;i.removeAttribute('src');$('paso').hidden=false;
  new IntersectionObserver(async(e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
   try{const[{default:dibuja},m,h]=await Promise.all([import('./resumen.js?v=10'),mujeres,hombres]),
     b=await dibuja({B,nombre,lugares,enlace:location.origin+location.pathname+(q&&'?i='+encodeURIComponent(q)),figuras:[m[0],h[1],m[3],h[0]].filter(Boolean)});
@@ -588,12 +634,13 @@ let turno=0;const resumen=lugares=>{const s=$('resumen'),R=B.resumen,mio=++turno
   catch{mio===turno&&quita()}},{rootMargin:'1400px'}).observe(s)};
 $('form').addEventListener('change',ver);
 const bloquear=t=>{$('cuerpo').hidden=true;$('aviso').textContent=t};
+avisa();$('confirmar').hidden=casados();
 if(muestra){invitado({nombre:'ti',cupos:1});$('paraquien').textContent='Nombre del invitado';$('aviso').textContent='Muestra: el formulario no guarda respuestas.'}
 else if(!q)bloquear('Abre la invitación desde el enlace personal que te enviamos para poder confirmar.');
 else{$('enviar').disabled=true;fetch(B.api+'?i='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.ok)return bloquear('No reconocemos este enlace. Escríbenos y te enviamos el correcto.');invitado(d);$('enviar').disabled=false}).catch(()=>bloquear('No pudimos cargar tu invitación. Revisa tu conexión y vuelve a abrir el enlace.'))}
 $('form').addEventListener('submit',async e=>{e.preventDefault();const va=$('va-si').checked;$('enviar').disabled=true;$('aviso').textContent='Enviando…';
  try{if(!muestra){const r=await fetch(B.api,{method:'POST',body:JSON.stringify({i:q,va,asisten:$('asisten').value,nombres:cupos<2?nombre:$('nombres').value,alimentacion:'',mensaje:$('mensaje').value})});if(!(await r.json()).ok)throw 0}
-  $('titulo').textContent=va?'¡Qué alegría, nos vemos!':'Te vamos a extrañar';$('aviso').textContent=(va?'Guardamos tu confirmación.'+(B.resumen?' Aquí abajo quedó una imagen con lo necesario para ese día.':''):'Gracias por avisarnos.')+(muestra?' (Muestra: no se guardó nada.)':'');setTimeout(resumen,0,va?+$('asisten').value||cupos:0)}
+  $('titulo').textContent=va?'¡Qué alegría, nos vemos!':'Te vamos a extrañar';$('aviso').textContent=(va?'Guardamos tu confirmación.'+(B.resumen?' Aquí abajo quedó una imagen con lo necesario para ese día.':''):'Gracias por avisarnos.')+(muestra?' (Muestra: no se guardó nada.)':'');listo=true;avisa();setTimeout(resumen,0,va?+$('asisten').value||cupos:0)}
  catch{$('aviso').textContent='No se pudo enviar. Inténtalo otra vez en un momento.'}
  $('enviar').disabled=false});
 }

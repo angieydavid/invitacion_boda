@@ -17,10 +17,15 @@ window.BODA = {
 
   // Si cambias la fecha o la hora, cámbialas también en boda.ics (el calendario de los iPhone).
   ceremonia: "2027-06-13T12:00:00-05:00",   // hora a la que llega a cero el conteo
+  casados: "2027-06-13T13:00:00-05:00",     // desde esta hora el conteo muestra el tiempo que llevan casados
   fin: "2027-06-13T17:00:00-05:00",         // solo para el calendario
   fechaTexto: "Domingo 13 de junio de 2027",
   llegadaTexto: "Entre las 11:00 y las 11:30 a. m.",
   confirmarAntes: "14 de marzo de 2027",
+
+  // El botón de confirmar está solo al final. Este texto lo recuerda en la portada y en la parada "Nuestra boda".
+  recordatorio: "Recuerda confirmar tu asistencia al final de la invitación. Tienes hasta el {confirmarAntes}.",
+  recordatorioVarios: "Recuerden confirmar su asistencia al final de la invitación. Tienen hasta el {confirmarAntes}.",
 
   salon: "Salón Garden",
   lugar: "Hacienda La Victoria",
@@ -35,7 +40,7 @@ window.BODA = {
 
   // Nuestra historia: las paradas del mapa, en orden. La cuarta es la pausa, donde el camino se separa.
   // Lo demás es opcional y solo se ve al tocar el dibujo: "texto", "cara" (dibujo pequeño junto al texto),
-  // "verso" (el versículo y su cita) y "fotos" (una o dos, salen a color).
+  // "verso" (el versículo y su cita) y "fotos" (una o dos, salen a color). Si una foto lleva letrero, va así: ["archivo", "nombre", "fecha"].
   historia: [
     { titulo: "Nos conocimos", lugar: "Universidad Nacional", fecha: "2018", dibujo: "arte/h1.svg",
       texto: "En la sede Bogotá. Aquí empieza el mapa." },
@@ -49,11 +54,14 @@ window.BODA = {
     { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg",
       texto: "Dios hizo posible lo imposible...",
       verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR)"] },
+    { titulo: "Nos graduamos", lugar: "Universidad Nacional", fecha: "2023 y 2024", dibujo: "arte/grado.svg",
+      texto: "Los dos, en la misma universidad donde nos conocimos.",
+      fotos: [["fotos/8-grado-david.jpg", "David", "14 de abril de 2023"], ["fotos/9-grado-angie.jpg", "Angie", "27 de septiembre de 2024"]] },
     { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", fotos: ["fotos/3-playa.jpg"],
       texto: "Un viaje, el mar y este atardecer." },
     { titulo: "La pedida de mano", lugar: "Barranquilla", fecha: "7 de febrero de 2026", dibujo: "arte/h7.svg", fotos: ["fotos/2-anillo.jpg", "fotos/7-cachete.jpg"],
       texto: "La respuesta fue sí." },
-    { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg",
+    { titulo: "Nuestra boda", lugar: "Salón Garden", fecha: "13 de junio de 2027", dibujo: "arte/h8.svg", fotos: ["fotos/10-manos.jpg"],
       texto: "La X marca el lugar: el Salón Garden de la Hacienda La Victoria. Aquí queremos verte." },
   ],
 
@@ -63,6 +71,15 @@ window.BODA = {
     ["1:00 p. m.", "Almuerzo", "arte/t_almuerzo.webp"],
     ["2:00 a 5:00 p. m.", "Actividades", "arte/t_actividades.webp"],
   ],
+
+  // La playlist de la boda. "codigo" es la imagen del código de Spotify, y sale debajo de la foto. Para no mostrarla: playlist: "".
+  playlist: {
+    titulo: "Nuestra playlist",
+    texto: "Las canciones que sonarán en nuestra boda, para ir escuchándolas desde ya.",
+    enlace: "https://open.spotify.com/playlist/3ABAgRw2d7aQZt5raq6nyD",
+    codigo: "arte/spotify.svg",
+    foto: "fotos/11-baile.jpg",
+  },
 
   // Las imágenes de ejemplo salen solas de las carpetas vestuario/mujeres y vestuario/hombres.
   vestuario: {

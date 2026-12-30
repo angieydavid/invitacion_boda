@@ -11,5 +11,11 @@ Para cambiar una, sube otra con el **mismo nombre** (*Add file*, *Upload files*)
 | `5-beso.jpg` | Tira de tres, tercera | Cualquiera, se ve cuadrada |
 | `6-mar.jpg` | La que se asoma detrás de la grande | Vertical |
 | `7-cachete.jpg` | La segunda foto de la parada "La pedida de mano" | Vertical |
+| `8-grado-david.jpg` | La primera foto de la parada "Nos graduamos" | Vertical |
+| `9-grado-angie.jpg` | La segunda foto de la parada "Nos graduamos" | Vertical |
+| `10-manos.jpg` | La parada "Nuestra boda" | Vertical |
+| `11-baile.jpg` | La carátula de la playlist (el efecto de movimiento ya va en la foto) | Cuadrada |
+
+Los letreros de las fotos del mapa se cambian en `config.js`. En los diplomas están borrados los números de cédula: si cambian esas dos fotos, bórrenlos antes de subirlas, porque esta carpeta es pública.
 
 Lo ideal es que cada foto pese menos de 300 KB. El tono está en `config.js`, en `filtroFotos`.
