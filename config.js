@@ -23,7 +23,11 @@ window.BODA = {
   llegadaTexto: "Entre las 11:00 y las 11:30 a. m.",
   confirmarAntes: "14 de marzo de 2027",
 
-  // El botón de confirmar está solo al final. Este texto lo recuerda en la portada y en la parada "Nuestra boda".
+  // El botón de confirmar está solo al final. En la portada lo recuerda una estampilla: letra grande y debajo la pequeña.
+  // El matasellos toma solo la fecha de confirmarAntes.
+  estampilla: ["Recuerda confirmar", "tu asistencia al final de la invitación"],
+  estampillaVarios: ["Recuerden confirmar", "su asistencia al final de la invitación"],
+  // Y este es el recordatorio de la parada "Nuestra boda".
   recordatorio: "Recuerda confirmar tu asistencia al final de la invitación. Tienes hasta el {confirmarAntes}.",
   recordatorioVarios: "Recuerden confirmar su asistencia al final de la invitación. Tienen hasta el {confirmarAntes}.",
 
