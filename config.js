@@ -133,6 +133,17 @@ window.BODA = {
     codigo: "Escanea el código o mantenlo presionado para abrirla.",
   },
 
+  // La copia de los novios, para guardarla: se abre con ?i=novios. Es la misma de los invitados con estos textos,
+  // no pide confirmar y no suma en el Excel. El matasellos lleva la fecha de la boda. Para quitarla: copiaNovios: "".
+  copiaNovios: {
+    estampilla: ["Para nosotros", "nuestra copia, para siempre"],
+    personal: "Los dos lugares que no pueden faltar ya están reservados.",
+    resumen: {
+      titulo: "Nuestra copia",
+      texto: "Es de nosotros dos, sin nada que confirmar. Después de la boda, el contador sigue solo y suma el tiempo que llevamos casados.",
+    },
+  },
+
   contacto: { nombre: "Adriana Virviescas", rol: "Coordinadora del evento", whatsapp: "573013898771" },
 
   // Para cambiar una foto: sube otra a la carpeta "fotos" con el MISMO nombre.

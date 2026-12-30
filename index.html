@@ -434,10 +434,12 @@ fieldset label:has(:focus-visible){outline:3px solid var(--terra);outline-offset
 
 <dialog id="ventana" aria-labelledby="ventanaTitulo"><div class="hoja papel" id="hoja" tabindex="-1" autofocus></div></dialog>
 
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 <script>
 {
 const B=window.BODA,$=i=>document.getElementById(i),todos=s=>document.querySelectorAll(s),q=new URLSearchParams(location.search).get('i')||'';
+// la copia de los novios (?i=novios): la misma invitación, sin pedir confirmación y sin pasar por el Excel
+const deNovios=q.toLowerCase()==='novios'&&B.copiaNovios;if(deNovios&&B.resumen)Object.assign(B.resumen,deNovios.resumen);
 const el=(t,txt,p={},...h)=>{const e=Object.assign(document.createElement(t),{textContent:txt||''},p);e.append(...h);return e};
 history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -462,8 +464,8 @@ if(B.contacto.whatsapp)$('contacto').append(el('p','¿Tienes dudas? Escríbele a
 // el botón de confirmar está solo al final. Aquí va un recordatorio, hasta que el invitado responde
 let varios=false,listo=false;const recuerda=()=>listo||casados()?'':llena((varios&&B.recordatorioVarios)||B.recordatorio||'').replace('. ','.\n'),
  // en la portada va en una estampilla, y el matasellos lleva la fecha límite
- avisa=()=>{const t=recuerda(),e=$('estampilla'),[a,b]=(varios&&B.estampillaVarios)||B.estampilla||['',t],f=/^(\d+) de (\S{3})\S* de (\d{4})$/.exec(B.confirmarAntes||''),m=e.querySelector('.matasellos');
-  e.hidden=!t;e.setAttribute('aria-label',t);e.querySelector('b').textContent=a;e.querySelector('p span').textContent=b;m.style.display=f?'':'none';if(f){m.querySelector('.dia').textContent=f[1]+' '+f[2].toUpperCase();m.querySelector('.ano').textContent=f[3];m.querySelector('textPath').textContent=varios?'TIENEN HASTA EL':'TIENES HASTA EL'}};
+ avisa=()=>{const t=deNovios?deNovios.estampilla.join(': '):recuerda(),e=$('estampilla'),[a,b]=deNovios?deNovios.estampilla:(varios&&B.estampillaVarios)||B.estampilla||['',t],f=/(\d+) de (\S{3})\S* de (\d{4})$/.exec((deNovios?B.fechaTexto:B.confirmarAntes)||''),m=e.querySelector('.matasellos');
+  e.hidden=!t;e.setAttribute('aria-label',t);e.querySelector('b').textContent=a;e.querySelector('p span').textContent=b;m.style.display=f?'':'none';if(f){m.querySelector('.dia').textContent=f[1]+' '+f[2].toUpperCase();m.querySelector('.ano').textContent=f[3];m.querySelector('textPath').textContent=deNovios?'NOS CASAMOS EL':varios?'TIENEN HASTA EL':'TIENES HASTA EL'}};
 
 // La estampilla cuelga del sello: se mece al aparecer (cuando ya se abrió el sobre), al bajar por la página y al tocarla.
 let cuelga,descuelga;
@@ -671,6 +673,7 @@ $('form').addEventListener('change',ver);
 const bloquear=t=>{$('cuerpo').hidden=true;$('aviso').textContent=t};
 avisa();$('confirmar').hidden=casados();
 if(muestra){invitado({nombre:'ti',cupos:1});$('paraquien').textContent='Nombre del invitado';$('aviso').textContent='Muestra: el formulario no guarda respuestas.'}
+else if(deNovios){invitado({nombre:pareja,cupos:2,asisten:1,respuesta:'Sí'});$('personal').textContent=deNovios.personal;$('confirmar').hidden=true}
 else if(!q)bloquear('Abre la invitación desde el enlace personal que te enviamos para poder confirmar.');
 else{$('enviar').disabled=true;fetch(B.api+'?i='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{if(!d.ok)return bloquear('No reconocemos este enlace. Escríbenos y te enviamos el correcto.');invitado(d);$('enviar').disabled=false}).catch(()=>bloquear('No pudimos cargar tu invitación. Revisa tu conexión y vuelve a abrir el enlace.'))}
 $('form').addEventListener('submit',async e=>{e.preventDefault();const va=$('va-si').checked;$('enviar').disabled=true;$('aviso').textContent='Enviando…';
