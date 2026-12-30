@@ -58,7 +58,7 @@ window.BODA = {
     { titulo: "Nos reencontramos", lugar: "Estación Universidad Nacional", fecha: "Octubre de 2022", dibujo: "arte/h5.svg",
       texto: "Dios hizo posible lo imposible...",
       verso: ["Todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.", "Eclesiastés 3:1 (RVR)"] },
-    { titulo: "Nos graduamos", lugar: "Universidad Nacional", fecha: "2023 y 2024", dibujo: "arte/grado.svg",
+    { titulo: "Nos graduamos", lugar: "", fecha: "2023 y 2024", dibujo: "arte/grado.svg",
       texto: "Los dos, en la misma universidad donde nos conocimos.",
       fotos: [["fotos/8-grado-david.jpg", "David", "14 de abril de 2023"], ["fotos/9-grado-angie.jpg", "Angie", "27 de septiembre de 2024"]] },
     { titulo: "Santa Marta", lugar: "", fecha: "Junio de 2025", dibujo: "arte/h6.svg", fotos: ["fotos/3-playa.jpg"],
