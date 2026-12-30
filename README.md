@@ -1,6 +1,6 @@
 # Invitación de la boda de Angie y David
 
-Página: https://angieydavid.github.io/
+Página: https://angieydavid.github.io/boda_angie_y_david/
 
 | Quiero cambiar | Dónde |
 | --- | --- |
